@@ -14,8 +14,7 @@
 This component allows you to set up and manage all of your recurring household chores
 in a flexible way using Home Assistant helpers.
 
-Chore Helper is in its infancy and might not work well for your use case yet. Let me
-know how it could be improved!
+See [CHANGELOG.md](CHANGELOG.md) for the fixes in version 2.1.0.
 
 **This component will set up the following platforms.**
 

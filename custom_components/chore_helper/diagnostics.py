@@ -7,7 +7,7 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
-from . import const
+from . import const, helpers
 
 
 async def async_get_config_entry_diagnostics(
@@ -15,16 +15,19 @@ async def async_get_config_entry_diagnostics(
     entry: ConfigEntry,
 ) -> dict[str, Any]:
     """Return diagnostics for a config entry."""
-    entities = hass.data[const.DOMAIN][const.SENSOR_PLATFORM]
-    entity_data = [
-        entities[entity]
-        for entity in entities
-        if entities[entity].unique_id == entry.data["unique_id"]
-    ][0]
-    data = {
-        "entity_id": entity_data.entity_id,
-        "state": entity_data.state,
-        "attributes": entity_data.extra_state_attributes,
-        "config_entry": entry.as_dict(),
-    }
+    chores = hass.data.get(const.DOMAIN, {}).get(const.SENSOR_PLATFORM, {})
+    chore = next(
+        (c for c in chores.values() if c.config_entry.entry_id == entry.entry_id),
+        None,
+    )
+    data: dict[str, Any] = {"config_entry": entry.as_dict()}
+    if chore is not None:
+        data.update(
+            {
+                "entity_id": chore.entity_id,
+                "state": chore.state,
+                "attributes": chore.extra_state_attributes,
+                "due_dates": helpers.dates_to_texts(chore.due_dates),
+            }
+        )
     return data

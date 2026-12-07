@@ -13,6 +13,14 @@ CALENDAR_PLATFORM = "calendar"
 ATTRIBUTION = "Data is provided by chore_helper"
 CONFIG_VERSION = 6
 
+DATA_CALENDAR_OWNER = "calendar_owner"
+SIGNAL_CHORES_UPDATED = f"{DOMAIN}_chores_updated"
+EVENT_CHORE_LOADED = "chore_helper_loaded"
+
+# Upper bounds that keep the schedule calculation finite in every configuration.
+MAX_PAST_SEARCH_ITERATIONS = 5000
+MAX_FORECAST_YEARS = 20
+
 ATTR_NEXT_DATE = "next_due_date"
 ATTR_DAYS = "days"
 ATTR_LAST_COMPLETED = "last_completed"

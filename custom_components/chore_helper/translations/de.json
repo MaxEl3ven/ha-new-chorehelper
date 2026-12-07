@@ -1,0 +1,180 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "Aufgabe (1/2)",
+                "description": "Name und Grundeinstellungen der Aufgabe. Mehr Infos: https://github.com/VolantisDev/ha-chore-helper",
+                "data": {
+                    "name": "Name",
+                    "hidden": "Im Kalender ausblenden",
+                    "frequency": "Häufigkeit",
+                    "manual_update": "Manuelle Aktualisierung – Zustand wird nur per Dienst aktualisiert (Blueprint)",
+                    "icon_normal": "Symbol (mdi:broom) – optional",
+                    "icon_tomorrow": "Symbol fällig morgen (mdi:bell-outline) – optional",
+                    "icon_today": "Symbol fällig heute (mdi:bell) – optional",
+                    "icon_overdue": "Symbol überfällig (mdi:bell-alert) – optional",
+                    "forecast_dates": "Anzahl vorausberechneter Termine",
+                    "show_overdue_today": "Überfällige Aufgaben im Kalender auf heute legen"
+                }
+            },
+            "detail": {
+                "title": "Aufgabe (2/2)",
+                "description": "Details: https://github.com/VolantisDev/ha-chore-helper",
+                "data": {
+                    "date": "Fälligkeitsdatum (MM/TT)",
+                    "entities": "Liste von Entitäten (kommagetrennt)",
+                    "chore_day": "Wochentag",
+                    "first_month": "Erster Monat",
+                    "last_month": "Letzter Monat",
+                    "period": "Fällig alle/nach",
+                    "first_week": "Erste Woche (1–52)",
+                    "start_date": "Startdatum",
+                    "day_of_month": "Tag im Monat",
+                    "due_date_offset": "Jeden Termin verschieben um",
+                    "weekday_order_number": "Wievielter Wochentag im Monat (z. B. erster Mittwoch des Monats)",
+                    "force_week_order_numbers": "Woche des Monats statt Wochentag zählen (z. B. Mittwoch der ersten Woche)",
+                    "date_format": "Datumsformat (siehe http://strftime.org/)"
+                }
+            }
+        },
+        "error": {
+            "value": "Ungültiger Wert. Bitte Eingabe prüfen!",
+            "icon": "Symbole bitte im Format 'präfix:name' angeben.",
+            "days": "Mindestens einen Tag auswählen!",
+            "entities": "Entität existiert nicht!",
+            "month_day": "Ungültiges Datumsformat (MM/TT)!",
+            "time": "Ungültiges Zeitformat!",
+            "weekday_order_number": "Mindestens einen Tag auswählen",
+            "week_order_number": "Mindestens eine Woche auswählen",
+            "period": "Der Zeitraum muss zwischen 1 und 1000 liegen",
+            "first_week": "Die erste Woche muss zwischen 1 und 52 liegen",
+            "date": "Ungültiges Datumsformat!"
+        },
+        "abort": {
+            "single_instance_allowed": "Chore Helper kann nur einmal eingerichtet werden."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "title": "Aufgabe (1/2)",
+                "description": "Einstellungen der Aufgabe ändern. Mehr Infos: https://github.com/VolantisDev/ha-chore-helper",
+                "data": {
+                    "hidden": "Im Kalender ausblenden",
+                    "frequency": "Häufigkeit",
+                    "manual_update": "Manuelle Aktualisierung – Zustand wird nur per Dienst aktualisiert (Blueprint)",
+                    "icon_normal": "Symbol (mdi:broom) – optional",
+                    "icon_tomorrow": "Symbol fällig morgen (mdi:bell-outline) – optional",
+                    "icon_today": "Symbol fällig heute (mdi:bell) – optional",
+                    "icon_overdue": "Symbol überfällig (mdi:bell-alert) – optional",
+                    "forecast_dates": "Anzahl vorausberechneter Termine",
+                    "show_overdue_today": "Überfällige Aufgaben im Kalender auf heute legen"
+                }
+            },
+            "detail": {
+                "title": "Aufgabe (2/2)",
+                "description": "Details: https://github.com/VolantisDev/ha-chore-helper",
+                "data": {
+                    "date": "Fälligkeitsdatum (MM/TT)",
+                    "entities": "Liste von Entitäten (kommagetrennt)",
+                    "chore_day": "Wochentag",
+                    "first_month": "Erster Monat",
+                    "last_month": "Letzter Monat",
+                    "period": "Fällig alle/nach",
+                    "first_week": "Erste Woche (1–52)",
+                    "start_date": "Startdatum",
+                    "day_of_month": "Tag im Monat",
+                    "due_date_offset": "Jeden Termin verschieben um",
+                    "weekday_order_number": "Wievielter Wochentag im Monat (z. B. erster Mittwoch des Monats)",
+                    "force_week_order_numbers": "Woche des Monats statt Wochentag zählen (z. B. Mittwoch der ersten Woche)",
+                    "date_format": "Datumsformat (siehe http://strftime.org/)"
+                }
+            }
+        },
+        "error": {
+            "value": "Ungültiger Wert. Bitte Eingabe prüfen!",
+            "icon": "Symbole bitte im Format 'präfix:name' angeben.",
+            "days": "Mindestens einen Tag auswählen!",
+            "entities": "Entität existiert nicht!",
+            "month_day": "Ungültiges Datumsformat (MM/TT)!",
+            "time": "Ungültiges Zeitformat!",
+            "weekday_order_number": "Mindestens einen Tag auswählen",
+            "week_order_number": "Mindestens eine Woche auswählen",
+            "period": "Der Zeitraum muss zwischen 1 und 1000 liegen",
+            "first_week": "Die erste Woche muss zwischen 1 und 52 liegen",
+            "date": "Ungültiges Datumsformat!"
+        }
+    },
+    "services": {
+        "add_date": {
+            "name": "Termin hinzufügen",
+            "description": "Fügt manuell einen Fälligkeitstermin hinzu.",
+            "fields": {
+                "entity_id": {
+                    "name": "Entitäts-ID",
+                    "description": "Die Aufgaben-Entität"
+                },
+                "date": {
+                    "name": "Datum",
+                    "description": "Hinzuzufügender Termin."
+                }
+            }
+        },
+        "complete": {
+            "name": "Erledigt",
+            "description": "Markiert die Aufgabe als erledigt (setzt last_completed auf jetzt).",
+            "fields": {
+                "entity_id": {
+                    "name": "Entitäts-ID",
+                    "description": "Die Aufgaben-Entität"
+                },
+                "last_completed": {
+                    "name": "Erledigt am",
+                    "description": "Datum und Uhrzeit der Erledigung (optional)."
+                }
+            }
+        },
+        "offset_date": {
+            "name": "Termin verschieben",
+            "description": "Verschiebt einen Termin um eine Anzahl Tage.",
+            "fields": {
+                "entity_id": {
+                    "name": "Entitäts-ID",
+                    "description": "Die Aufgaben-Entität"
+                },
+                "date": {
+                    "name": "Datum",
+                    "description": "Zu verschiebender Termin (leer = nächster Termin)."
+                },
+                "offset": {
+                    "name": "Tage",
+                    "description": "Anzahl Tage (negativ = nach vorne)."
+                }
+            }
+        },
+        "remove_date": {
+            "name": "Termin entfernen",
+            "description": "Entfernt (überspringt) einen berechneten Termin.",
+            "fields": {
+                "entity_id": {
+                    "name": "Entitäts-ID",
+                    "description": "Die Aufgaben-Entität"
+                },
+                "date": {
+                    "name": "Datum",
+                    "description": "Zu entfernender Termin (leer = nächster Termin)."
+                }
+            }
+        },
+        "update_state": {
+            "name": "Zustand aktualisieren",
+            "description": "Berechnet Termine und Zustand neu. Gedacht für die Option „Manuelle Aktualisierung“.",
+            "fields": {
+                "entity_id": {
+                    "name": "Entitäts-ID",
+                    "description": "Die Aufgaben-Entität"
+                }
+            }
+        }
+    }
+}

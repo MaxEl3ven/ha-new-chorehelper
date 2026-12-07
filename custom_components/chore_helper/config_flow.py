@@ -25,25 +25,34 @@ async def _validate_config(
     _: SchemaConfigFlowHandler | SchemaOptionsFlowHandler, data: Any
 ) -> Any:
     """Validate config."""
-    if const.CONF_DAY_OF_MONTH in data and data[const.CONF_DAY_OF_MONTH] < 1:
+    # Number selectors return floats; months/years with a float period used to
+    # make the date calculation fail silently ("no due date").
+    for key in (
+        const.CONF_PERIOD,
+        const.CONF_FIRST_WEEK,
+        const.CONF_DAY_OF_MONTH,
+        const.CONF_DUE_DATE_OFFSET,
+    ):
+        if key in data and data[key] is not None:
+            data[key] = helpers.to_int(data[key])
+
+    if const.CONF_DAY_OF_MONTH in data and (
+        data[const.CONF_DAY_OF_MONTH] is None or data[const.CONF_DAY_OF_MONTH] < 1
+    ):
         data[const.CONF_DAY_OF_MONTH] = None
 
     if const.CONF_DATE in data:
-        if (
-            data[const.CONF_DATE] == "0"
-            or data[const.CONF_DATE] == "0/0"
-            or data[const.CONF_DATE] == ""
-        ):
+        if data[const.CONF_DATE] in (None, "0", "0/0", ""):
             data[const.CONF_DATE] = None
         else:
             try:
-                helpers.month_day_text(data[const.CONF_DATE])
+                data[const.CONF_DATE] = helpers.month_day_text(data[const.CONF_DATE])
             except vol.Invalid as exc:
                 raise SchemaFlowError("month_day") from exc
 
     if (
         const.CONF_WEEKDAY_ORDER_NUMBER in data
-        and int(data[const.CONF_WEEKDAY_ORDER_NUMBER]) == 0
+        and helpers.to_int(data[const.CONF_WEEKDAY_ORDER_NUMBER], 0) == 0
     ):
         data[const.CONF_WEEKDAY_ORDER_NUMBER] = None
 

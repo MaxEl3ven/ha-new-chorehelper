@@ -2,57 +2,55 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 
 from dateutil.relativedelta import relativedelta
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import WEEKDAYS
 
-from . import const
+from . import const, helpers
 from .chore import Chore
 
 
-class WeeklyChore(Chore):
-    """Chore every n weeks, odd weeks or even weeks."""
+def _monday(day: date) -> date:
+    return day - timedelta(days=day.weekday())
 
-    __slots__ = "_chore_day", "_first_week", "_period"
+
+class WeeklyChore(Chore):
+    """Chore every / after n weeks, optionally on a fixed weekday."""
 
     def __init__(self, config_entry: ConfigEntry) -> None:
-        """Read parameters specific for Weekly Chore Frequency."""
+        """Read parameters specific for weekly chores."""
         super().__init__(config_entry)
         config = config_entry.options
-        self._chore_day = config.get(const.CONF_CHORE_DAY, None)
-        self._period: int
-        self._first_week: int
-        config.get(const.CONF_FREQUENCY)
-        self._period = config.get(const.CONF_PERIOD, 1)
-        self._first_week = config.get(const.CONF_FIRST_WEEK, 1)
+        chore_day = config.get(const.CONF_CHORE_DAY)
+        self._chore_day: str | None = chore_day if chore_day in WEEKDAYS else None
+        self._period: int = max(
+            helpers.to_int(config.get(const.CONF_PERIOD), 1) or 1, 1
+        )
+        self._first_week: int = (
+            helpers.to_int(config.get(const.CONF_FIRST_WEEK), 1) or 1
+        )
 
     def _add_period_offset(self, start_date: date) -> date:
         return start_date + relativedelta(weeks=self._period)
 
     def _find_candidate_date(self, day1: date) -> date | None:
-        """Calculate possible date, for weekly frequency."""
         start_date = self._calculate_schedule_start_date()
-        start_week = start_date.isocalendar()[1]
         day1 = self.calculate_day1(day1, start_date)
-        week = day1.isocalendar()[1]
-        weekday = day1.weekday()
-        offset = -1
         if self._chore_day is not None:
             day_index = WEEKDAYS.index(self._chore_day)
-        else:  # if chore day is not set, just repeat the start date's day
+        else:  # no chore day: repeat the weekday of the start date
             day_index = start_date.weekday()
 
-        if (week - start_week) % self._period == 0:  # Chore this week
-            if day_index >= weekday:  # Chore still did not happen
-                offset = day_index - weekday
-        iterate_by_week = 7 - weekday + day_index
-        while offset == -1:  # look in following weeks
-            candidate = day1 + relativedelta(days=iterate_by_week)
-            week = candidate.isocalendar()[1]
-            if (week - start_week) % self._period == 0:
-                offset = iterate_by_week
-                break
-            iterate_by_week += 7
-        return day1 + relativedelta(days=offset)
+        # Count whole weeks instead of ISO week numbers, which broke the
+        # "every n weeks" rhythm at the turn of the year (week 52/53 -> 1).
+        start_monday = _monday(start_date)
+        week = _monday(day1)
+        while True:
+            weeks_since_start = (week - start_monday).days // 7
+            if weeks_since_start % self._period == 0:
+                candidate = week + timedelta(days=day_index)
+                if candidate >= day1:
+                    return candidate
+            week += timedelta(weeks=1)
