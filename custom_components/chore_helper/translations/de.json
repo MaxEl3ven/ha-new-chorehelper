@@ -2,52 +2,102 @@
     "config": {
         "step": {
             "user": {
-                "title": "Neue Aufgabe – Grundeinstellungen",
-                "description": "Name, Rhythmus und Darstellung der Aufgabe.",
+                "title": "Neue Aufgabe",
+                "description": "Wie heißt die Aufgabe und wie oft steht sie an? Den genauen Abstand legst du auf der nächsten Seite fest.",
                 "data": {
                     "name": "Name",
-                    "frequency": "Häufigkeit",
-                    "manual_update": "Manuelle Aktualisierung",
+                    "frequency": "Wie wiederholt sich die Aufgabe?",
+                    "advanced_settings": "Erweiterte Einstellungen anzeigen"
+                },
+                "data_description": {
+                    "frequency": "Fester Rhythmus: Termine stehen fest, egal wann du erledigst (z. B. Mülltonne). Nach der letzten Erledigung: der nächste Termin zählt ab dem Tag, an dem du die Aufgabe erledigt hast (z. B. Bettwäsche wechseln).",
+                    "advanced_settings": "Symbole, Anzahl vorausberechneter Termine und manuelle Aktualisierung. Fast immer unnötig."
+                }
+            },
+            "detail_days": {
+                "title": "Tägliche Aufgabe",
+                "description": "Bei „nach der letzten Erledigung“ zählt der Abstand ab dem Tag, an dem du die Aufgabe zuletzt erledigt hast.",
+                "data": {
+                    "period": "Abstand in Tagen",
+                    "start_date": "Erster Termin",
+                    "first_month": "Saison von",
+                    "last_month": "Saison bis"
+                },
+                "data_description": {
+                    "period": "1 = jeden Tag, 2 = jeden zweiten Tag …",
+                    "start_date": "Ab diesem Tag gilt der Rhythmus.",
+                    "first_month": "Optional: nur in diesen Monaten fällig, z. B. April bis Oktober fürs Rasenmähen."
+                }
+            },
+            "detail_weeks": {
+                "title": "Wöchentliche Aufgabe",
+                "description": "Bei „nach der letzten Erledigung“ zählt der Abstand ab dem Tag, an dem du die Aufgabe zuletzt erledigt hast.",
+                "data": {
+                    "period": "Abstand in Wochen",
+                    "chore_day": "Wochentag",
+                    "start_date": "Erster Termin",
+                    "first_month": "Saison von",
+                    "last_month": "Saison bis"
+                },
+                "data_description": {
+                    "period": "1 = jede Woche, 2 = alle zwei Wochen …",
+                    "chore_day": "Optional: an welchem Wochentag die Aufgabe fällig ist.",
+                    "start_date": "Ab diesem Tag gilt der Rhythmus.",
+                    "first_month": "Optional: nur in diesen Monaten fällig, z. B. April bis Oktober fürs Rasenmähen."
+                }
+            },
+            "detail_months": {
+                "title": "Monatliche Aufgabe",
+                "description": "Bei „nach der letzten Erledigung“ zählt der Abstand ab dem Tag, an dem du die Aufgabe zuletzt erledigt hast.",
+                "data": {
+                    "period": "Abstand in Monaten",
+                    "day_of_month": "Tag im Monat",
+                    "weekday_order_number": "… oder: der wievielte Wochentag",
+                    "chore_day": "Wochentag",
+                    "force_week_order_numbers": "Kalenderwochen des Monats zählen",
+                    "due_date_offset": "Termine verschieben (Tage)",
+                    "start_date": "Erster Termin",
+                    "first_month": "Saison von",
+                    "last_month": "Saison bis"
+                },
+                "data_description": {
+                    "period": "1 = jeden Monat, 3 = jedes Quartal …",
+                    "day_of_month": "Entweder ein fester Tag (z. B. 15) …",
+                    "weekday_order_number": "… oder z. B. „Zweiter“ + Wochentag „Dienstag“ = zweiter Dienstag im Monat.",
+                    "chore_day": "Optional: an welchem Wochentag die Aufgabe fällig ist.",
+                    "force_week_order_numbers": "Selten nötig: zählt Wochen statt Wochentage, z. B. „Dienstag der ersten Woche“ (kann im Vormonat liegen).",
+                    "due_date_offset": "Jeden Termin um so viele Tage verschieben, negativ = früher. Meist 0.",
+                    "start_date": "Ab diesem Tag gilt der Rhythmus.",
+                    "first_month": "Optional: nur in diesen Monaten fällig, z. B. April bis Oktober fürs Rasenmähen."
+                }
+            },
+            "detail_years": {
+                "title": "Jährliche Aufgabe",
+                "description": "Bei „nach der letzten Erledigung“ zählt der Abstand ab dem Tag, an dem du die Aufgabe zuletzt erledigt hast.",
+                "data": {
+                    "period": "Abstand in Jahren",
+                    "date": "Datum im Jahr (MM/TT)",
+                    "start_date": "Erster Termin"
+                },
+                "data_description": {
+                    "period": "1 = jedes Jahr …",
+                    "date": "Optional, z. B. 03/15 für den 15. März. Leer = Datum des ersten Termins.",
+                    "start_date": "Ab diesem Tag gilt der Rhythmus."
+                }
+            },
+            "advanced": {
+                "title": "Erweiterte Einstellungen",
+                "data": {
                     "icon_normal": "Symbol",
                     "icon_tomorrow": "Symbol, wenn morgen fällig",
                     "icon_today": "Symbol, wenn heute fällig",
                     "icon_overdue": "Symbol, wenn überfällig",
-                    "forecast_dates": "Anzahl vorausberechneter Termine"
+                    "forecast_dates": "Anzahl vorausberechneter Termine",
+                    "manual_update": "Manuelle Aktualisierung"
                 },
                 "data_description": {
-                    "frequency": "„Alle“ hält einen festen Rhythmus. „Nach Erledigung“ zählt ab dem Tag, an dem du die Aufgabe zuletzt erledigt hast.",
-                    "manual_update": "Nur für Blueprints, die den Plan anpassen: Der Zustand wird erst beim Aufruf des Dienstes „Zustand aktualisieren“ neu berechnet.",
-                    "forecast_dates": "Wie viele zukünftige Termine berechnet werden (werden im Ereignis chore_helper_loaded mitgegeben, z. B. für Blueprints)."
-                }
-            },
-            "detail": {
-                "title": "Neue Aufgabe – Termine",
-                "description": "Wann ist die Aufgabe fällig? Leere Felder werden ignoriert.",
-                "data": {
-                    "date": "Datum im Jahr (MM/TT)",
-                    "entities": "Entitäten (kommagetrennt)",
-                    "chore_day": "Wochentag",
-                    "first_month": "Erster Monat",
-                    "last_month": "Letzter Monat",
-                    "period": "Wiederholen alle / nach [x]",
-                    "first_week": "Erste Woche (1–52)",
-                    "start_date": "Startdatum",
-                    "day_of_month": "Tag im Monat",
-                    "due_date_offset": "Termine verschieben um (Tage)",
-                    "weekday_order_number": "Wievielter Wochentag im Monat",
-                    "force_week_order_numbers": "Kalenderwoche des Monats statt Wochentag zählen (z. B. Mittwoch der ersten Woche)",
-                    "date_format": "Datumsformat (siehe strftime.org)"
-                },
-                "data_description": {
-                    "period": "Anzahl Tage/Wochen/Monate/Jahre zwischen zwei Terminen.",
-                    "start_date": "Erster Termin und Ausgangspunkt des Rhythmus.",
-                    "first_month": "Termine werden nur ab diesem Monat berechnet …",
-                    "last_month": "… bis einschließlich diesem Monat (z. B. April bis Oktober fürs Rasenmähen).",
-                    "chore_day": "Optional: fester Wochentag für die Aufgabe.",
-                    "day_of_month": "Optional: fester Tag im Monat (z. B. 15). Nicht existierende Tage (31.) fallen auf den Monatsletzten.",
-                    "weekday_order_number": "Zusammen mit dem Wochentag, z. B. „Zweiter“ + „Dienstag“ = zweiter Dienstag im Monat.",
-                    "due_date_offset": "Jeden berechneten Termin um so viele Tage verschieben (negativ = früher).",
-                    "date": "Festes Datum im Jahr, z. B. 03/15 für den 15. März."
+                    "forecast_dates": "Werden im Ereignis chore_helper_loaded mitgegeben, z. B. für Blueprints.",
+                    "manual_update": "Nur für Blueprints, die den Plan anpassen: der Zustand wird erst beim Dienst „Zustand aktualisieren“ neu berechnet."
                 }
             }
         },
@@ -62,7 +112,8 @@
             "week_order_number": "Bitte mindestens eine Woche auswählen.",
             "period": "Der Abstand muss zwischen 1 und 1000 liegen.",
             "first_week": "Die erste Woche muss zwischen 1 und 52 liegen.",
-            "date": "Ungültiges Datumsformat."
+            "date": "Ungültiges Datumsformat.",
+            "day_or_weekday": "Bitte entweder einen Tag im Monat oder einen Wochentag angeben, nicht beides."
         },
         "abort": {
             "single_instance_allowed": "Chore Helper kann nur einmal eingerichtet werden."
@@ -71,51 +122,101 @@
     "options": {
         "step": {
             "init": {
-                "title": "Aufgabe bearbeiten – Grundeinstellungen",
-                "description": "Rhythmus und Darstellung der Aufgabe.",
+                "title": "Aufgabe bearbeiten",
+                "description": "Wie oft steht die Aufgabe an? Den genauen Abstand legst du auf der nächsten Seite fest.",
                 "data": {
-                    "frequency": "Häufigkeit",
-                    "manual_update": "Manuelle Aktualisierung",
+                    "frequency": "Wie wiederholt sich die Aufgabe?",
+                    "advanced_settings": "Erweiterte Einstellungen anzeigen"
+                },
+                "data_description": {
+                    "frequency": "Fester Rhythmus: Termine stehen fest, egal wann du erledigst (z. B. Mülltonne). Nach der letzten Erledigung: der nächste Termin zählt ab dem Tag, an dem du die Aufgabe erledigt hast (z. B. Bettwäsche wechseln).",
+                    "advanced_settings": "Symbole, Anzahl vorausberechneter Termine und manuelle Aktualisierung. Fast immer unnötig."
+                }
+            },
+            "detail_days": {
+                "title": "Tägliche Aufgabe",
+                "description": "Bei „nach der letzten Erledigung“ zählt der Abstand ab dem Tag, an dem du die Aufgabe zuletzt erledigt hast.",
+                "data": {
+                    "period": "Abstand in Tagen",
+                    "start_date": "Erster Termin",
+                    "first_month": "Saison von",
+                    "last_month": "Saison bis"
+                },
+                "data_description": {
+                    "period": "1 = jeden Tag, 2 = jeden zweiten Tag …",
+                    "start_date": "Ab diesem Tag gilt der Rhythmus.",
+                    "first_month": "Optional: nur in diesen Monaten fällig, z. B. April bis Oktober fürs Rasenmähen."
+                }
+            },
+            "detail_weeks": {
+                "title": "Wöchentliche Aufgabe",
+                "description": "Bei „nach der letzten Erledigung“ zählt der Abstand ab dem Tag, an dem du die Aufgabe zuletzt erledigt hast.",
+                "data": {
+                    "period": "Abstand in Wochen",
+                    "chore_day": "Wochentag",
+                    "start_date": "Erster Termin",
+                    "first_month": "Saison von",
+                    "last_month": "Saison bis"
+                },
+                "data_description": {
+                    "period": "1 = jede Woche, 2 = alle zwei Wochen …",
+                    "chore_day": "Optional: an welchem Wochentag die Aufgabe fällig ist.",
+                    "start_date": "Ab diesem Tag gilt der Rhythmus.",
+                    "first_month": "Optional: nur in diesen Monaten fällig, z. B. April bis Oktober fürs Rasenmähen."
+                }
+            },
+            "detail_months": {
+                "title": "Monatliche Aufgabe",
+                "description": "Bei „nach der letzten Erledigung“ zählt der Abstand ab dem Tag, an dem du die Aufgabe zuletzt erledigt hast.",
+                "data": {
+                    "period": "Abstand in Monaten",
+                    "day_of_month": "Tag im Monat",
+                    "weekday_order_number": "… oder: der wievielte Wochentag",
+                    "chore_day": "Wochentag",
+                    "force_week_order_numbers": "Kalenderwochen des Monats zählen",
+                    "due_date_offset": "Termine verschieben (Tage)",
+                    "start_date": "Erster Termin",
+                    "first_month": "Saison von",
+                    "last_month": "Saison bis"
+                },
+                "data_description": {
+                    "period": "1 = jeden Monat, 3 = jedes Quartal …",
+                    "day_of_month": "Entweder ein fester Tag (z. B. 15) …",
+                    "weekday_order_number": "… oder z. B. „Zweiter“ + Wochentag „Dienstag“ = zweiter Dienstag im Monat.",
+                    "chore_day": "Optional: an welchem Wochentag die Aufgabe fällig ist.",
+                    "force_week_order_numbers": "Selten nötig: zählt Wochen statt Wochentage, z. B. „Dienstag der ersten Woche“ (kann im Vormonat liegen).",
+                    "due_date_offset": "Jeden Termin um so viele Tage verschieben, negativ = früher. Meist 0.",
+                    "start_date": "Ab diesem Tag gilt der Rhythmus.",
+                    "first_month": "Optional: nur in diesen Monaten fällig, z. B. April bis Oktober fürs Rasenmähen."
+                }
+            },
+            "detail_years": {
+                "title": "Jährliche Aufgabe",
+                "description": "Bei „nach der letzten Erledigung“ zählt der Abstand ab dem Tag, an dem du die Aufgabe zuletzt erledigt hast.",
+                "data": {
+                    "period": "Abstand in Jahren",
+                    "date": "Datum im Jahr (MM/TT)",
+                    "start_date": "Erster Termin"
+                },
+                "data_description": {
+                    "period": "1 = jedes Jahr …",
+                    "date": "Optional, z. B. 03/15 für den 15. März. Leer = Datum des ersten Termins.",
+                    "start_date": "Ab diesem Tag gilt der Rhythmus."
+                }
+            },
+            "advanced": {
+                "title": "Erweiterte Einstellungen",
+                "data": {
                     "icon_normal": "Symbol",
                     "icon_tomorrow": "Symbol, wenn morgen fällig",
                     "icon_today": "Symbol, wenn heute fällig",
                     "icon_overdue": "Symbol, wenn überfällig",
-                    "forecast_dates": "Anzahl vorausberechneter Termine"
+                    "forecast_dates": "Anzahl vorausberechneter Termine",
+                    "manual_update": "Manuelle Aktualisierung"
                 },
                 "data_description": {
-                    "frequency": "„Alle“ hält einen festen Rhythmus. „Nach Erledigung“ zählt ab dem Tag, an dem du die Aufgabe zuletzt erledigt hast.",
-                    "manual_update": "Nur für Blueprints, die den Plan anpassen: Der Zustand wird erst beim Aufruf des Dienstes „Zustand aktualisieren“ neu berechnet.",
-                    "forecast_dates": "Wie viele zukünftige Termine berechnet werden (werden im Ereignis chore_helper_loaded mitgegeben, z. B. für Blueprints)."
-                }
-            },
-            "detail": {
-                "title": "Aufgabe bearbeiten – Termine",
-                "description": "Wann ist die Aufgabe fällig? Leere Felder werden ignoriert.",
-                "data": {
-                    "date": "Datum im Jahr (MM/TT)",
-                    "entities": "Entitäten (kommagetrennt)",
-                    "chore_day": "Wochentag",
-                    "first_month": "Erster Monat",
-                    "last_month": "Letzter Monat",
-                    "period": "Wiederholen alle / nach [x]",
-                    "first_week": "Erste Woche (1–52)",
-                    "start_date": "Startdatum",
-                    "day_of_month": "Tag im Monat",
-                    "due_date_offset": "Termine verschieben um (Tage)",
-                    "weekday_order_number": "Wievielter Wochentag im Monat",
-                    "force_week_order_numbers": "Kalenderwoche des Monats statt Wochentag zählen (z. B. Mittwoch der ersten Woche)",
-                    "date_format": "Datumsformat (siehe strftime.org)"
-                },
-                "data_description": {
-                    "period": "Anzahl Tage/Wochen/Monate/Jahre zwischen zwei Terminen.",
-                    "start_date": "Erster Termin und Ausgangspunkt des Rhythmus.",
-                    "first_month": "Termine werden nur ab diesem Monat berechnet …",
-                    "last_month": "… bis einschließlich diesem Monat (z. B. April bis Oktober fürs Rasenmähen).",
-                    "chore_day": "Optional: fester Wochentag für die Aufgabe.",
-                    "day_of_month": "Optional: fester Tag im Monat (z. B. 15). Nicht existierende Tage (31.) fallen auf den Monatsletzten.",
-                    "weekday_order_number": "Zusammen mit dem Wochentag, z. B. „Zweiter“ + „Dienstag“ = zweiter Dienstag im Monat.",
-                    "due_date_offset": "Jeden berechneten Termin um so viele Tage verschieben (negativ = früher).",
-                    "date": "Festes Datum im Jahr, z. B. 03/15 für den 15. März."
+                    "forecast_dates": "Werden im Ereignis chore_helper_loaded mitgegeben, z. B. für Blueprints.",
+                    "manual_update": "Nur für Blueprints, die den Plan anpassen: der Zustand wird erst beim Dienst „Zustand aktualisieren“ neu berechnet."
                 }
             }
         },
@@ -130,21 +231,22 @@
             "week_order_number": "Bitte mindestens eine Woche auswählen.",
             "period": "Der Abstand muss zwischen 1 und 1000 liegen.",
             "first_week": "Die erste Woche muss zwischen 1 und 52 liegen.",
-            "date": "Ungültiges Datumsformat."
+            "date": "Ungültiges Datumsformat.",
+            "day_or_weekday": "Bitte entweder einen Tag im Monat oder einen Wochentag angeben, nicht beides."
         }
     },
     "selector": {
         "frequency": {
             "options": {
-                "every-n-days": "Alle [x] Tage",
-                "every-n-weeks": "Alle [x] Wochen",
-                "every-n-months": "Alle [x] Monate",
-                "every-n-years": "Alle [x] Jahre",
-                "after-n-days": "[x] Tage nach Erledigung",
-                "after-n-weeks": "[x] Wochen nach Erledigung",
-                "after-n-months": "[x] Monate nach Erledigung",
-                "after-n-years": "[x] Jahre nach Erledigung",
-                "blank": "Manuell (nur per Dienst hinzugefügte Termine)"
+                "every-n-days": "Alle paar Tage – fester Rhythmus",
+                "every-n-weeks": "Alle paar Wochen – fester Rhythmus",
+                "every-n-months": "Alle paar Monate – fester Rhythmus",
+                "every-n-years": "Alle paar Jahre – fester Rhythmus",
+                "after-n-days": "Einige Tage nach der letzten Erledigung",
+                "after-n-weeks": "Einige Wochen nach der letzten Erledigung",
+                "after-n-months": "Einige Monate nach der letzten Erledigung",
+                "after-n-years": "Einige Jahre nach der letzten Erledigung",
+                "blank": "Ohne Rhythmus – Termine nur per Dienst „Termin hinzufügen“"
             }
         },
         "weekday": {

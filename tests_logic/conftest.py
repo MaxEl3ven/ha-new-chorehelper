@@ -73,7 +73,29 @@ def _install_stubs() -> None:
     _module("homeassistant.helpers.config_validation",
             config_entry_only_config_schema=lambda d: None,
             ensure_list=None, entity_id=None, datetime=None, date=None)
-    _module("homeassistant.helpers.selector", SelectOptionDict=dict)
+    _module("homeassistant.helpers.selector", SelectOptionDict=dict,
+            **{n: _Anything() for n in (
+                "SelectSelector", "SelectSelectorConfig", "SelectSelectorMode",
+                "NumberSelector", "NumberSelectorConfig", "NumberSelectorMode",
+                "BooleanSelector", "DateSelector", "TextSelector", "IconSelector")})
+
+    class SchemaFlowError(Exception):
+        pass
+
+    class SchemaFlowFormStep:
+        def __init__(self, schema=None, validate_user_input=None, next_step=None):
+            self.schema = schema
+            self.validate_user_input = validate_user_input
+            self.next_step = next_step
+
+    class _Handler:
+        def __init_subclass__(cls, **kwargs):
+            pass
+
+    _module("homeassistant.helpers.schema_config_entry_flow",
+            SchemaConfigFlowHandler=_Handler, SchemaOptionsFlowHandler=_Handler,
+            SchemaFlowError=SchemaFlowError, SchemaFlowFormStep=SchemaFlowFormStep,
+            SchemaFlowMenuStep=object)
     _module("homeassistant.helpers.event",
             async_track_time_change=lambda *a, **k: (lambda: None))
 

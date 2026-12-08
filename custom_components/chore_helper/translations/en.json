@@ -2,52 +2,102 @@
     "config": {
         "step": {
             "user": {
-                "title": "Chore (1/2)",
-                "description": "Enter the sensor name and configure sensor parameters. More info on https://github.com/MaxEl3ven/ha-new-chorehelper",
+                "title": "New chore",
+                "description": "What is the chore called and how often is it due? You set the exact interval on the next page.",
                 "data": {
-                    "name": "Friendly name",
-                    "frequency": "Frequency",
-                    "manual_update": "Manual update - sensor state updated manually by a service (Blueprint)",
-                    "icon_normal": "Icon (mdi:broom) - optional",
-                    "icon_tomorrow": "Icon due tomorrow (mdi:bell-outline) - optional",
-                    "icon_today": "Icon due today (mdi:bell) - optional",
-                    "icon_overdue": "Icon overdue (mdi:bell-alert) - optional",
-                    "forecast_dates": "Number of future due dates to forecast"
+                    "name": "Name",
+                    "frequency": "How does the chore repeat?",
+                    "advanced_settings": "Show advanced settings"
                 },
                 "data_description": {
-                    "frequency": "\"Every\" keeps a fixed rhythm. \"After completion\" counts from the day you last completed the chore.",
-                    "manual_update": "Only for blueprints that change the schedule: the state is updated only when the update_state service is called.",
-                    "forecast_dates": "How many future due dates are calculated (passed on in the chore_helper_loaded event)."
+                    "frequency": "Fixed rhythm: dates are fixed no matter when you complete the chore (e.g. bins). After last completion: the next date counts from the day you completed it (e.g. changing bed sheets).",
+                    "advanced_settings": "Icons, number of forecast dates and manual updates. Rarely needed."
                 }
             },
-            "detail": {
-                "title": "Chore (2/2)",
-                "description": "More details here: https://github.com/MaxEl3ven/ha-new-chorehelper",
+            "detail_days": {
+                "title": "Daily chore",
+                "description": "For \"after last completion\" the interval counts from the day you last completed the chore.",
                 "data": {
-                    "date": "Due date (mm/dd)",
-                    "entities": "List of entities (comma separated)",
-                    "chore_day": "Due day",
-                    "first_month": "First due month",
-                    "last_month": "Last due month",
-                    "period": "Repeat every / after [x]",
-                    "first_week": "First due week (1-52)",
-                    "start_date": "Start date",
-                    "day_of_month": "Day of month",
-                    "due_date_offset": "Offset each due date",
-                    "weekday_order_number": "Order of the weekday in the month (e.g. first Wednesday of the month)",
-                    "force_week_order_numbers": "Order of week in a month instead of order of weekday (e.g. on Wednesday of the first week)",
-                    "date_format": "Date format (see http://strftime.org/)"
+                    "period": "Interval in days",
+                    "start_date": "First due date",
+                    "first_month": "Season from",
+                    "last_month": "Season until"
                 },
                 "data_description": {
-                    "period": "Number of days/weeks/months/years between due dates.",
-                    "start_date": "First due date, and the starting point of the rhythm.",
-                    "first_month": "Due dates are only calculated from this month …",
-                    "last_month": "… until this month (e.g. April to October for mowing the lawn).",
-                    "chore_day": "Optional: fixed weekday for the chore.",
-                    "day_of_month": "Optional: fixed day of the month (e.g. 15). Days that don't exist (31st) move to the last day of the month.",
-                    "weekday_order_number": "Together with the weekday, e.g. \"2nd\" + \"Tuesday\" = second Tuesday of the month.",
-                    "due_date_offset": "Move every calculated date by this many days (negative = earlier).",
-                    "date": "Fixed date in the year, e.g. 03/15 for March 15th."
+                    "period": "1 = every day, 2 = every other day …",
+                    "start_date": "The rhythm starts on this day.",
+                    "first_month": "Optional: only due in these months, e.g. April to October for mowing."
+                }
+            },
+            "detail_weeks": {
+                "title": "Weekly chore",
+                "description": "For \"after last completion\" the interval counts from the day you last completed the chore.",
+                "data": {
+                    "period": "Interval in weeks",
+                    "chore_day": "Weekday",
+                    "start_date": "First due date",
+                    "first_month": "Season from",
+                    "last_month": "Season until"
+                },
+                "data_description": {
+                    "period": "1 = every week, 2 = every other week …",
+                    "chore_day": "Optional: the weekday the chore is due on.",
+                    "start_date": "The rhythm starts on this day.",
+                    "first_month": "Optional: only due in these months, e.g. April to October for mowing."
+                }
+            },
+            "detail_months": {
+                "title": "Monthly chore",
+                "description": "For \"after last completion\" the interval counts from the day you last completed the chore.",
+                "data": {
+                    "period": "Interval in months",
+                    "day_of_month": "Day of month",
+                    "weekday_order_number": "… or: which weekday of the month",
+                    "chore_day": "Weekday",
+                    "force_week_order_numbers": "Count calendar weeks of the month",
+                    "due_date_offset": "Move dates (days)",
+                    "start_date": "First due date",
+                    "first_month": "Season from",
+                    "last_month": "Season until"
+                },
+                "data_description": {
+                    "period": "1 = every month, 3 = every quarter …",
+                    "day_of_month": "Either a fixed day (e.g. 15) …",
+                    "weekday_order_number": "… or e.g. \"2nd\" + weekday \"Tuesday\" = second Tuesday of the month.",
+                    "chore_day": "Optional: the weekday the chore is due on.",
+                    "force_week_order_numbers": "Rarely needed: counts weeks instead of weekdays, e.g. \"Tuesday of the first week\" (may fall in the previous month).",
+                    "due_date_offset": "Move every date by this many days, negative = earlier. Usually 0.",
+                    "start_date": "The rhythm starts on this day.",
+                    "first_month": "Optional: only due in these months, e.g. April to October for mowing."
+                }
+            },
+            "detail_years": {
+                "title": "Yearly chore",
+                "description": "For \"after last completion\" the interval counts from the day you last completed the chore.",
+                "data": {
+                    "period": "Interval in years",
+                    "date": "Date in the year (MM/DD)",
+                    "start_date": "First due date"
+                },
+                "data_description": {
+                    "period": "1 = every year …",
+                    "date": "Optional, e.g. 03/15 for March 15th. Empty = date of the first due date.",
+                    "start_date": "The rhythm starts on this day."
+                }
+            },
+            "advanced": {
+                "title": "Advanced settings",
+                "data": {
+                    "icon_normal": "Icon",
+                    "icon_tomorrow": "Icon when due tomorrow",
+                    "icon_today": "Icon when due today",
+                    "icon_overdue": "Icon when overdue",
+                    "forecast_dates": "Number of forecast dates",
+                    "manual_update": "Manual update"
+                },
+                "data_description": {
+                    "forecast_dates": "Passed on in the chore_helper_loaded event, e.g. for blueprints.",
+                    "manual_update": "Only for blueprints that adjust the schedule: the state is only recalculated by the \"Update state\" service."
                 }
             }
         },
@@ -62,7 +112,8 @@
             "week_order_number": "Select 1 or more weeks",
             "period": "Period must be a number between 1 and 1000",
             "first_week": "First week must be a number between 1 and 52",
-            "date": "Invalid date format!"
+            "date": "Invalid date format!",
+            "day_or_weekday": "Please choose either a day of the month or a weekday, not both."
         },
         "abort": {
             "single_instance_allowed": "Only a single configuration of Chore Helper is allowed."
@@ -71,51 +122,101 @@
     "options": {
         "step": {
             "init": {
-                "title": "Chore (1/2)",
-                "description": "Change sensor parameters. More info on https://github.com/MaxEl3ven/ha-new-chorehelper",
+                "title": "Edit chore",
+                "description": "How often is the chore due? You set the exact interval on the next page.",
                 "data": {
-                    "frequency": "Frequency",
-                    "manual_update": "Manual update - sensor state updated manually by a service (Blueprint)",
-                    "icon_normal": "Icon (mdi:broom) - optional",
-                    "icon_tomorrow": "Icon due tomorrow (mdi:bell-outline) - optional",
-                    "icon_today": "Icon due today (mdi:bell) - optional",
-                    "icon_overdue": "Icon overdue (mdi:bell-alert) - optional",
-                    "forecast_dates": "Number of future due dates to forecast"
+                    "frequency": "How does the chore repeat?",
+                    "advanced_settings": "Show advanced settings"
                 },
                 "data_description": {
-                    "frequency": "\"Every\" keeps a fixed rhythm. \"After completion\" counts from the day you last completed the chore.",
-                    "manual_update": "Only for blueprints that change the schedule: the state is updated only when the update_state service is called.",
-                    "forecast_dates": "How many future due dates are calculated (passed on in the chore_helper_loaded event)."
+                    "frequency": "Fixed rhythm: dates are fixed no matter when you complete the chore (e.g. bins). After last completion: the next date counts from the day you completed it (e.g. changing bed sheets).",
+                    "advanced_settings": "Icons, number of forecast dates and manual updates. Rarely needed."
                 }
             },
-            "detail": {
-                "title": "Chore (2/2)",
-                "description": "More details here: https://github.com/MaxEl3ven/ha-new-chorehelper",
+            "detail_days": {
+                "title": "Daily chore",
+                "description": "For \"after last completion\" the interval counts from the day you last completed the chore.",
                 "data": {
-                    "date": "Due date (mm/dd)",
-                    "entities": "List of entities (comma separated)",
-                    "chore_day": "Due day",
-                    "first_month": "First due month",
-                    "last_month": "Last due month",
-                    "period": "Repeat every / after [x]",
-                    "first_week": "First due week (1-52)",
-                    "start_date": "Start date",
-                    "day_of_month": "Day of month",
-                    "due_date_offset": "Offset each due date",
-                    "weekday_order_number": "Order of the weekday in the month (e.g. first Wednesday of the month)",
-                    "force_week_order_numbers": "Order of week in a month instead of order of weekday (e.g. on Wednesday of the first week)",
-                    "date_format": "Date format (see http://strftime.org/)"
+                    "period": "Interval in days",
+                    "start_date": "First due date",
+                    "first_month": "Season from",
+                    "last_month": "Season until"
                 },
                 "data_description": {
-                    "period": "Number of days/weeks/months/years between due dates.",
-                    "start_date": "First due date, and the starting point of the rhythm.",
-                    "first_month": "Due dates are only calculated from this month …",
-                    "last_month": "… until this month (e.g. April to October for mowing the lawn).",
-                    "chore_day": "Optional: fixed weekday for the chore.",
-                    "day_of_month": "Optional: fixed day of the month (e.g. 15). Days that don't exist (31st) move to the last day of the month.",
-                    "weekday_order_number": "Together with the weekday, e.g. \"2nd\" + \"Tuesday\" = second Tuesday of the month.",
-                    "due_date_offset": "Move every calculated date by this many days (negative = earlier).",
-                    "date": "Fixed date in the year, e.g. 03/15 for March 15th."
+                    "period": "1 = every day, 2 = every other day …",
+                    "start_date": "The rhythm starts on this day.",
+                    "first_month": "Optional: only due in these months, e.g. April to October for mowing."
+                }
+            },
+            "detail_weeks": {
+                "title": "Weekly chore",
+                "description": "For \"after last completion\" the interval counts from the day you last completed the chore.",
+                "data": {
+                    "period": "Interval in weeks",
+                    "chore_day": "Weekday",
+                    "start_date": "First due date",
+                    "first_month": "Season from",
+                    "last_month": "Season until"
+                },
+                "data_description": {
+                    "period": "1 = every week, 2 = every other week …",
+                    "chore_day": "Optional: the weekday the chore is due on.",
+                    "start_date": "The rhythm starts on this day.",
+                    "first_month": "Optional: only due in these months, e.g. April to October for mowing."
+                }
+            },
+            "detail_months": {
+                "title": "Monthly chore",
+                "description": "For \"after last completion\" the interval counts from the day you last completed the chore.",
+                "data": {
+                    "period": "Interval in months",
+                    "day_of_month": "Day of month",
+                    "weekday_order_number": "… or: which weekday of the month",
+                    "chore_day": "Weekday",
+                    "force_week_order_numbers": "Count calendar weeks of the month",
+                    "due_date_offset": "Move dates (days)",
+                    "start_date": "First due date",
+                    "first_month": "Season from",
+                    "last_month": "Season until"
+                },
+                "data_description": {
+                    "period": "1 = every month, 3 = every quarter …",
+                    "day_of_month": "Either a fixed day (e.g. 15) …",
+                    "weekday_order_number": "… or e.g. \"2nd\" + weekday \"Tuesday\" = second Tuesday of the month.",
+                    "chore_day": "Optional: the weekday the chore is due on.",
+                    "force_week_order_numbers": "Rarely needed: counts weeks instead of weekdays, e.g. \"Tuesday of the first week\" (may fall in the previous month).",
+                    "due_date_offset": "Move every date by this many days, negative = earlier. Usually 0.",
+                    "start_date": "The rhythm starts on this day.",
+                    "first_month": "Optional: only due in these months, e.g. April to October for mowing."
+                }
+            },
+            "detail_years": {
+                "title": "Yearly chore",
+                "description": "For \"after last completion\" the interval counts from the day you last completed the chore.",
+                "data": {
+                    "period": "Interval in years",
+                    "date": "Date in the year (MM/DD)",
+                    "start_date": "First due date"
+                },
+                "data_description": {
+                    "period": "1 = every year …",
+                    "date": "Optional, e.g. 03/15 for March 15th. Empty = date of the first due date.",
+                    "start_date": "The rhythm starts on this day."
+                }
+            },
+            "advanced": {
+                "title": "Advanced settings",
+                "data": {
+                    "icon_normal": "Icon",
+                    "icon_tomorrow": "Icon when due tomorrow",
+                    "icon_today": "Icon when due today",
+                    "icon_overdue": "Icon when overdue",
+                    "forecast_dates": "Number of forecast dates",
+                    "manual_update": "Manual update"
+                },
+                "data_description": {
+                    "forecast_dates": "Passed on in the chore_helper_loaded event, e.g. for blueprints.",
+                    "manual_update": "Only for blueprints that adjust the schedule: the state is only recalculated by the \"Update state\" service."
                 }
             }
         },
@@ -130,7 +231,8 @@
             "week_order_number": "Select 1 or more weeks",
             "period": "Period must be a number between 1 and 1000",
             "first_week": "First week must be a number between 1 and 52",
-            "date": "Invalid date format!"
+            "date": "Invalid date format!",
+            "day_or_weekday": "Please choose either a day of the month or a weekday, not both."
         }
     },
     "services": {
@@ -208,15 +310,15 @@
     "selector": {
         "frequency": {
             "options": {
-                "every-n-days": "Every [x] days",
-                "every-n-weeks": "Every [x] weeks",
-                "every-n-months": "Every [x] months",
-                "every-n-years": "Every [x] years",
-                "after-n-days": "[x] days after completion",
-                "after-n-weeks": "[x] weeks after completion",
-                "after-n-months": "[x] months after completion",
-                "after-n-years": "[x] years after completion",
-                "blank": "Manual (only dates added by service)"
+                "every-n-days": "Every few days – fixed rhythm",
+                "every-n-weeks": "Every few weeks – fixed rhythm",
+                "every-n-months": "Every few months – fixed rhythm",
+                "every-n-years": "Every few years – fixed rhythm",
+                "after-n-days": "Some days after it was last completed",
+                "after-n-weeks": "Some weeks after it was last completed",
+                "after-n-months": "Some months after it was last completed",
+                "after-n-years": "Some years after it was last completed",
+                "blank": "No rhythm – dates only via the \"Add date\" service"
             }
         },
         "weekday": {

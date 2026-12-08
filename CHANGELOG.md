@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.1.0 – clearer setup dialog, daily reminder blueprint
+
+- Page 1 only asks for the name and how the chore repeats ("every few weeks –
+  fixed rhythm" or "some weeks after it was last completed").
+- Page 2 is specific to days / weeks / months / years, asks e.g. "Interval in
+  weeks" and only shows the matching fields, with explanations.
+- Icons, forecast and manual updates moved to an optional "Advanced" page.
+- Removed the unused "First week" field.
+- Monthly: choosing both a day of the month and a weekday is now rejected
+  instead of silently ignoring the day.
+- New blueprint: one daily notification listing all chores that are due today
+  or overdue.
+
 ## 3.0.0 – calendar removed
 
 - The chores calendar (`calendar.chores`) has been removed. Its entity is

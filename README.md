@@ -45,6 +45,15 @@ automations and sensors.
 6. Restart Home Assistant.
 
 
+
+## Daily reminder
+
+A blueprint sends one notification per day listing every chore that is due
+today or overdue. Import it in Home Assistant under Settings → Automations &
+scenes → Blueprints → Import blueprint with this URL:
+
+`https://github.com/MaxEl3ven/ha-new-chorehelper/blob/main/blueprints/automation/chore_helper/daily_reminder.yaml`
+
 ## Configuration
 
 All configuration is done in the UI.
