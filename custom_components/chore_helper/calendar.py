@@ -13,7 +13,6 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import helpers
 from .const import (
-    CALENDAR_NAME,
     DATA_CALENDAR_OWNER,
     DOMAIN,
     LOGGER,
@@ -72,7 +71,10 @@ def chore_events(
 class ChoreCalendar(CalendarEntity):
     """The chore helper calendar."""
 
-    _attr_name = CALENDAR_NAME
+    # Name comes from the translations ("Chores" / "Aufgaben"). Existing
+    # installations keep the entity id calendar.chores.
+    _attr_has_entity_name = True
+    _attr_translation_key = "chores"
     _attr_unique_id = f"{DOMAIN}_calendar"
     _attr_icon = "mdi:broom"
 

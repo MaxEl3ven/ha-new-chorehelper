@@ -15,6 +15,13 @@
                     "icon_overdue": "Icon overdue (mdi:bell-alert) - optional",
                     "forecast_dates": "Number of future due dates to forecast",
                     "show_overdue_today": "Show overdue chore today on calendar"
+                },
+                "data_description": {
+                    "frequency": "\"Every\" keeps a fixed rhythm. \"After completion\" counts from the day you last completed the chore.",
+                    "manual_update": "Only for blueprints that change the schedule: the state is updated only when the update_state service is called.",
+                    "forecast_dates": "How many future due dates are calculated (shown in the calendar).",
+                    "show_overdue_today": "Overdue chores appear on today's date in the calendar instead of the original date.",
+                    "hidden": "The chore still works, but is not shown in the chores calendar."
                 }
             },
             "detail": {
@@ -26,7 +33,7 @@
                     "chore_day": "Due day",
                     "first_month": "First due month",
                     "last_month": "Last due month",
-                    "period": "Due every/after",
+                    "period": "Repeat every / after [x]",
                     "first_week": "First due week (1-52)",
                     "start_date": "Start date",
                     "day_of_month": "Day of month",
@@ -34,6 +41,17 @@
                     "weekday_order_number": "Order of the weekday in the month (e.g. first Wednesday of the month)",
                     "force_week_order_numbers": "Order of week in a month instead of order of weekday (e.g. on Wednesday of the first week)",
                     "date_format": "Date format (see http://strftime.org/)"
+                },
+                "data_description": {
+                    "period": "Number of days/weeks/months/years between due dates.",
+                    "start_date": "First due date, and the starting point of the rhythm.",
+                    "first_month": "Due dates are only calculated from this month …",
+                    "last_month": "… until this month (e.g. April to October for mowing the lawn).",
+                    "chore_day": "Optional: fixed weekday for the chore.",
+                    "day_of_month": "Optional: fixed day of the month (e.g. 15). Days that don't exist (31st) move to the last day of the month.",
+                    "weekday_order_number": "Together with the weekday, e.g. \"2nd\" + \"Tuesday\" = second Tuesday of the month.",
+                    "due_date_offset": "Move every calculated date by this many days (negative = earlier).",
+                    "date": "Fixed date in the year, e.g. 03/15 for March 15th."
                 }
             }
         },
@@ -69,6 +87,13 @@
                     "icon_overdue": "Icon overdue (mdi:bell-alert) - optional",
                     "forecast_dates": "Number of future due dates to forecast",
                     "show_overdue_today": "Show overdue chore today on calendar"
+                },
+                "data_description": {
+                    "frequency": "\"Every\" keeps a fixed rhythm. \"After completion\" counts from the day you last completed the chore.",
+                    "manual_update": "Only for blueprints that change the schedule: the state is updated only when the update_state service is called.",
+                    "forecast_dates": "How many future due dates are calculated (shown in the calendar).",
+                    "show_overdue_today": "Overdue chores appear on today's date in the calendar instead of the original date.",
+                    "hidden": "The chore still works, but is not shown in the chores calendar."
                 }
             },
             "detail": {
@@ -80,7 +105,7 @@
                     "chore_day": "Due day",
                     "first_month": "First due month",
                     "last_month": "Last due month",
-                    "period": "Due every/after",
+                    "period": "Repeat every / after [x]",
                     "first_week": "First due week (1-52)",
                     "start_date": "Start date",
                     "day_of_month": "Day of month",
@@ -88,6 +113,17 @@
                     "weekday_order_number": "Order of the weekday in the month (e.g. first Wednesday of the month)",
                     "force_week_order_numbers": "Order of week in a month instead of order of weekday (e.g. on Wednesday of the first week)",
                     "date_format": "Date format (see http://strftime.org/)"
+                },
+                "data_description": {
+                    "period": "Number of days/weeks/months/years between due dates.",
+                    "start_date": "First due date, and the starting point of the rhythm.",
+                    "first_month": "Due dates are only calculated from this month …",
+                    "last_month": "… until this month (e.g. April to October for mowing the lawn).",
+                    "chore_day": "Optional: fixed weekday for the chore.",
+                    "day_of_month": "Optional: fixed day of the month (e.g. 15). Days that don't exist (31st) move to the last day of the month.",
+                    "weekday_order_number": "Together with the weekday, e.g. \"2nd\" + \"Tuesday\" = second Tuesday of the month.",
+                    "due_date_offset": "Move every calculated date by this many days (negative = earlier).",
+                    "date": "Fixed date in the year, e.g. 03/15 for March 15th."
                 }
             }
         },
@@ -175,6 +211,108 @@
                     "description": "The chore sensor entity_id"
                 }
             }
+        }
+    },
+    "selector": {
+        "frequency": {
+            "options": {
+                "every-n-days": "Every [x] days",
+                "every-n-weeks": "Every [x] weeks",
+                "every-n-months": "Every [x] months",
+                "every-n-years": "Every [x] years",
+                "after-n-days": "[x] days after completion",
+                "after-n-weeks": "[x] weeks after completion",
+                "after-n-months": "[x] months after completion",
+                "after-n-years": "[x] years after completion",
+                "blank": "Manual (only dates added by service)"
+            }
+        },
+        "weekday": {
+            "options": {
+                "0": "None",
+                "mon": "Monday",
+                "tue": "Tuesday",
+                "wed": "Wednesday",
+                "thu": "Thursday",
+                "fri": "Friday",
+                "sat": "Saturday",
+                "sun": "Sunday"
+            }
+        },
+        "month": {
+            "options": {
+                "jan": "January",
+                "feb": "February",
+                "mar": "March",
+                "apr": "April",
+                "may": "May",
+                "jun": "June",
+                "jul": "July",
+                "aug": "August",
+                "sep": "September",
+                "oct": "October",
+                "nov": "November",
+                "dec": "December"
+            }
+        },
+        "order": {
+            "options": {
+                "0": "None",
+                "1": "1st",
+                "2": "2nd",
+                "3": "3rd",
+                "4": "4th",
+                "5": "5th",
+                "-1": "Last",
+                "-2": "2nd from last",
+                "-3": "3rd from last",
+                "-4": "4th from last"
+            }
+        }
+    },
+    "entity": {
+        "calendar": {
+            "chores": {
+                "name": "Chores"
+            }
+        },
+        "sensor": {
+            "chore": {
+                "state_attributes": {
+                    "next_due_date": {
+                        "name": "Next due date"
+                    },
+                    "last_completed": {
+                        "name": "Last completed"
+                    },
+                    "last_updated": {
+                        "name": "Last updated"
+                    },
+                    "overdue": {
+                        "name": "Overdue"
+                    },
+                    "overdue_days": {
+                        "name": "Days overdue"
+                    },
+                    "offset_dates": {
+                        "name": "Moved dates"
+                    },
+                    "add_dates": {
+                        "name": "Added dates"
+                    },
+                    "remove_dates": {
+                        "name": "Removed dates"
+                    }
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "unknown_chore": {
+            "message": "Not a (loaded) chore helper entity: {entity_ids}"
+        },
+        "no_due_date": {
+            "message": "{name} has no due date that could be changed."
         }
     }
 }

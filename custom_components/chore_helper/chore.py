@@ -14,6 +14,7 @@ from homeassistant.const import (
     CONF_NAME,
 )
 from homeassistant.core import callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.event import async_track_time_change
 from homeassistant.helpers.restore_state import RestoreEntity
@@ -28,6 +29,8 @@ class Chore(RestoreEntity):
     """Base class for all chore entities."""
 
     _attr_should_poll = False
+    # Used for translated attribute names in the UI.
+    _attr_translation_key = "chore"
 
     def __init__(self, config_entry: ConfigEntry) -> None:
         """Read configuration and initialise class variables."""
@@ -231,9 +234,17 @@ class Chore(RestoreEntity):
             const.ATTR_OFFSET_DATES: self.offset_dates,
             const.ATTR_ADD_DATES: self.add_dates,
             const.ATTR_REMOVE_DATES: self.remove_dates,
-            ATTR_UNIT_OF_MEASUREMENT: "day" if self._days in (1, -1) else "days",
+            ATTR_UNIT_OF_MEASUREMENT: self._unit(),
             ATTR_DEVICE_CLASS: self.DEVICE_CLASS,
         }
+
+    def _unit(self) -> str:
+        """Return the unit in the language of Home Assistant."""
+        singular = self._days in (1, -1)
+        language = getattr(getattr(self.hass, "config", None), "language", "en")
+        if str(language).lower().startswith("de"):
+            return "Tag" if singular else "Tage"
+        return "day" if singular else "days"
 
     def __repr__(self) -> str:
         """Return main sensor parameters."""
@@ -430,8 +441,11 @@ class Chore(RestoreEntity):
         if chore_date is None:
             chore_date = self.next_due_date
         if chore_date is None:
-            LOGGER.warning("No date to remove from %s", self.name)
-            return
+            raise HomeAssistantError(
+                translation_domain=const.DOMAIN,
+                translation_key="no_due_date",
+                translation_placeholders={"name": str(self.name)},
+            )
         self._add_dates.discard(chore_date)
         self._remove_dates.add(chore_date)
         await self.async_refresh(force_state=True)
@@ -441,8 +455,11 @@ class Chore(RestoreEntity):
         if chore_date is None:
             chore_date = self.next_due_date
         if chore_date is None:
-            LOGGER.warning("No date to offset for %s", self.name)
-            return
+            raise HomeAssistantError(
+                translation_domain=const.DOMAIN,
+                translation_key="no_due_date",
+                translation_placeholders={"name": str(self.name)},
+            )
         # If the date was already moved, adjust the existing offset instead.
         key, total = chore_date, offset
         for original, existing in self._offset_dates.items():

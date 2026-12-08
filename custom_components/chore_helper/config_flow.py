@@ -95,7 +95,9 @@ def general_schema_definition(
         required(
             const.CONF_FREQUENCY, handler.options, const.DEFAULT_FREQUENCY
         ): selector.SelectSelector(
-            selector.SelectSelectorConfig(options=const.FREQUENCY_OPTIONS)
+            selector.SelectSelectorConfig(
+                options=const.FREQUENCY_OPTIONS, translation_key="frequency"
+            )
         ),
         optional(
             const.CONF_ICON_NORMAL, handler.options, const.DEFAULT_ICON_NORMAL
@@ -203,6 +205,7 @@ async def detail_config_schema(
             ] = selector.SelectSelector(
                 selector.SelectSelectorConfig(
                     options=const.ORDER_OPTIONS,
+                    translation_key="order",
                     mode=selector.SelectSelectorMode.DROPDOWN,
                 )
             )
@@ -227,6 +230,7 @@ async def detail_config_schema(
                 selector.SelectSelector(
                     selector.SelectSelectorConfig(
                         options=const.WEEKDAY_OPTIONS,
+                        translation_key="weekday",
                     )
                 )
             )
@@ -251,14 +255,18 @@ async def detail_config_schema(
                     const.CONF_FIRST_MONTH, handler.options, const.DEFAULT_FIRST_MONTH
                 )
             ] = selector.SelectSelector(
-                selector.SelectSelectorConfig(options=const.MONTH_OPTIONS)
+                selector.SelectSelectorConfig(
+                    options=const.MONTH_OPTIONS, translation_key="month"
+                )
             )
             options_schema[
                 optional(
                     const.CONF_LAST_MONTH, handler.options, const.DEFAULT_LAST_MONTH
                 )
             ] = selector.SelectSelector(
-                selector.SelectSelectorConfig(options=const.MONTH_OPTIONS)
+                selector.SelectSelectorConfig(
+                    options=const.MONTH_OPTIONS, translation_key="month"
+                )
             )
 
         options_schema[

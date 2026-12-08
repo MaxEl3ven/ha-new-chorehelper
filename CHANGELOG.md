@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0 – German user interface
+
+- Setup and options dialog fully translated, including the selection lists
+  (frequency, weekdays, months, "1st/2nd/last …") and explanations below the fields.
+- Calendar name ("Aufgaben"), attribute names and the unit ("Tag"/"Tage") follow
+  the Home Assistant language. Entity IDs are unchanged (`calendar.chores`).
+- Services and their error messages are translated.
+
 ## 2.1.0 – maintenance release
 
 Existing chores keep working: configuration, entity IDs, attributes, services and

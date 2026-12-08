@@ -2,53 +2,71 @@
     "config": {
         "step": {
             "user": {
-                "title": "Aufgabe (1/2)",
-                "description": "Name und Grundeinstellungen der Aufgabe. Mehr Infos: https://github.com/MaxEl3ven/ha-new-chorehelper",
+                "title": "Neue Aufgabe – Grundeinstellungen",
+                "description": "Name, Rhythmus und Darstellung der Aufgabe.",
                 "data": {
                     "name": "Name",
                     "hidden": "Im Kalender ausblenden",
                     "frequency": "Häufigkeit",
-                    "manual_update": "Manuelle Aktualisierung – Zustand wird nur per Dienst aktualisiert (Blueprint)",
-                    "icon_normal": "Symbol (mdi:broom) – optional",
-                    "icon_tomorrow": "Symbol fällig morgen (mdi:bell-outline) – optional",
-                    "icon_today": "Symbol fällig heute (mdi:bell) – optional",
-                    "icon_overdue": "Symbol überfällig (mdi:bell-alert) – optional",
+                    "manual_update": "Manuelle Aktualisierung",
+                    "icon_normal": "Symbol",
+                    "icon_tomorrow": "Symbol, wenn morgen fällig",
+                    "icon_today": "Symbol, wenn heute fällig",
+                    "icon_overdue": "Symbol, wenn überfällig",
                     "forecast_dates": "Anzahl vorausberechneter Termine",
-                    "show_overdue_today": "Überfällige Aufgaben im Kalender auf heute legen"
+                    "show_overdue_today": "Überfällige Aufgaben im Kalender heute anzeigen"
+                },
+                "data_description": {
+                    "frequency": "„Alle“ hält einen festen Rhythmus. „Nach Erledigung“ zählt ab dem Tag, an dem du die Aufgabe zuletzt erledigt hast.",
+                    "manual_update": "Nur für Blueprints, die den Plan anpassen: Der Zustand wird erst beim Aufruf des Dienstes „Zustand aktualisieren“ neu berechnet.",
+                    "forecast_dates": "Wie viele zukünftige Termine berechnet werden (sichtbar im Kalender).",
+                    "show_overdue_today": "Überfällige Aufgaben erscheinen im Kalender am heutigen Tag statt am ursprünglichen Termin.",
+                    "hidden": "Die Aufgabe funktioniert weiter, erscheint aber nicht im Aufgaben-Kalender."
                 }
             },
             "detail": {
-                "title": "Aufgabe (2/2)",
-                "description": "Details: https://github.com/MaxEl3ven/ha-new-chorehelper",
+                "title": "Neue Aufgabe – Termine",
+                "description": "Wann ist die Aufgabe fällig? Leere Felder werden ignoriert.",
                 "data": {
-                    "date": "Fälligkeitsdatum (MM/TT)",
-                    "entities": "Liste von Entitäten (kommagetrennt)",
+                    "date": "Datum im Jahr (MM/TT)",
+                    "entities": "Entitäten (kommagetrennt)",
                     "chore_day": "Wochentag",
                     "first_month": "Erster Monat",
                     "last_month": "Letzter Monat",
-                    "period": "Fällig alle/nach",
+                    "period": "Wiederholen alle / nach [x]",
                     "first_week": "Erste Woche (1–52)",
                     "start_date": "Startdatum",
                     "day_of_month": "Tag im Monat",
-                    "due_date_offset": "Jeden Termin verschieben um",
-                    "weekday_order_number": "Wievielter Wochentag im Monat (z. B. erster Mittwoch des Monats)",
-                    "force_week_order_numbers": "Woche des Monats statt Wochentag zählen (z. B. Mittwoch der ersten Woche)",
-                    "date_format": "Datumsformat (siehe http://strftime.org/)"
+                    "due_date_offset": "Termine verschieben um (Tage)",
+                    "weekday_order_number": "Wievielter Wochentag im Monat",
+                    "force_week_order_numbers": "Kalenderwoche des Monats statt Wochentag zählen (z. B. Mittwoch der ersten Woche)",
+                    "date_format": "Datumsformat (siehe strftime.org)"
+                },
+                "data_description": {
+                    "period": "Anzahl Tage/Wochen/Monate/Jahre zwischen zwei Terminen.",
+                    "start_date": "Erster Termin und Ausgangspunkt des Rhythmus.",
+                    "first_month": "Termine werden nur ab diesem Monat berechnet …",
+                    "last_month": "… bis einschließlich diesem Monat (z. B. April bis Oktober fürs Rasenmähen).",
+                    "chore_day": "Optional: fester Wochentag für die Aufgabe.",
+                    "day_of_month": "Optional: fester Tag im Monat (z. B. 15). Nicht existierende Tage (31.) fallen auf den Monatsletzten.",
+                    "weekday_order_number": "Zusammen mit dem Wochentag, z. B. „Zweiter“ + „Dienstag“ = zweiter Dienstag im Monat.",
+                    "due_date_offset": "Jeden berechneten Termin um so viele Tage verschieben (negativ = früher).",
+                    "date": "Festes Datum im Jahr, z. B. 03/15 für den 15. März."
                 }
             }
         },
         "error": {
-            "value": "Ungültiger Wert. Bitte Eingabe prüfen!",
-            "icon": "Symbole bitte im Format 'präfix:name' angeben.",
-            "days": "Mindestens einen Tag auswählen!",
-            "entities": "Entität existiert nicht!",
-            "month_day": "Ungültiges Datumsformat (MM/TT)!",
-            "time": "Ungültiges Zeitformat!",
-            "weekday_order_number": "Mindestens einen Tag auswählen",
-            "week_order_number": "Mindestens eine Woche auswählen",
-            "period": "Der Zeitraum muss zwischen 1 und 1000 liegen",
-            "first_week": "Die erste Woche muss zwischen 1 und 52 liegen",
-            "date": "Ungültiges Datumsformat!"
+            "value": "Ungültiger Wert. Bitte Eingabe prüfen.",
+            "icon": "Symbole bitte im Format „präfix:name“ angeben, z. B. mdi:broom.",
+            "days": "Bitte mindestens einen Tag auswählen.",
+            "entities": "Diese Entität existiert nicht.",
+            "month_day": "Ungültiges Datum. Bitte im Format MM/TT angeben, z. B. 03/15.",
+            "time": "Ungültiges Zeitformat.",
+            "weekday_order_number": "Bitte mindestens einen Tag auswählen.",
+            "week_order_number": "Bitte mindestens eine Woche auswählen.",
+            "period": "Der Abstand muss zwischen 1 und 1000 liegen.",
+            "first_week": "Die erste Woche muss zwischen 1 und 52 liegen.",
+            "date": "Ungültiges Datumsformat."
         },
         "abort": {
             "single_instance_allowed": "Chore Helper kann nur einmal eingerichtet werden."
@@ -57,122 +75,242 @@
     "options": {
         "step": {
             "init": {
-                "title": "Aufgabe (1/2)",
-                "description": "Einstellungen der Aufgabe ändern. Mehr Infos: https://github.com/MaxEl3ven/ha-new-chorehelper",
+                "title": "Aufgabe bearbeiten – Grundeinstellungen",
+                "description": "Rhythmus und Darstellung der Aufgabe.",
                 "data": {
                     "hidden": "Im Kalender ausblenden",
                     "frequency": "Häufigkeit",
-                    "manual_update": "Manuelle Aktualisierung – Zustand wird nur per Dienst aktualisiert (Blueprint)",
-                    "icon_normal": "Symbol (mdi:broom) – optional",
-                    "icon_tomorrow": "Symbol fällig morgen (mdi:bell-outline) – optional",
-                    "icon_today": "Symbol fällig heute (mdi:bell) – optional",
-                    "icon_overdue": "Symbol überfällig (mdi:bell-alert) – optional",
+                    "manual_update": "Manuelle Aktualisierung",
+                    "icon_normal": "Symbol",
+                    "icon_tomorrow": "Symbol, wenn morgen fällig",
+                    "icon_today": "Symbol, wenn heute fällig",
+                    "icon_overdue": "Symbol, wenn überfällig",
                     "forecast_dates": "Anzahl vorausberechneter Termine",
-                    "show_overdue_today": "Überfällige Aufgaben im Kalender auf heute legen"
+                    "show_overdue_today": "Überfällige Aufgaben im Kalender heute anzeigen"
+                },
+                "data_description": {
+                    "frequency": "„Alle“ hält einen festen Rhythmus. „Nach Erledigung“ zählt ab dem Tag, an dem du die Aufgabe zuletzt erledigt hast.",
+                    "manual_update": "Nur für Blueprints, die den Plan anpassen: Der Zustand wird erst beim Aufruf des Dienstes „Zustand aktualisieren“ neu berechnet.",
+                    "forecast_dates": "Wie viele zukünftige Termine berechnet werden (sichtbar im Kalender).",
+                    "show_overdue_today": "Überfällige Aufgaben erscheinen im Kalender am heutigen Tag statt am ursprünglichen Termin.",
+                    "hidden": "Die Aufgabe funktioniert weiter, erscheint aber nicht im Aufgaben-Kalender."
                 }
             },
             "detail": {
-                "title": "Aufgabe (2/2)",
-                "description": "Details: https://github.com/MaxEl3ven/ha-new-chorehelper",
+                "title": "Aufgabe bearbeiten – Termine",
+                "description": "Wann ist die Aufgabe fällig? Leere Felder werden ignoriert.",
                 "data": {
-                    "date": "Fälligkeitsdatum (MM/TT)",
-                    "entities": "Liste von Entitäten (kommagetrennt)",
+                    "date": "Datum im Jahr (MM/TT)",
+                    "entities": "Entitäten (kommagetrennt)",
                     "chore_day": "Wochentag",
                     "first_month": "Erster Monat",
                     "last_month": "Letzter Monat",
-                    "period": "Fällig alle/nach",
+                    "period": "Wiederholen alle / nach [x]",
                     "first_week": "Erste Woche (1–52)",
                     "start_date": "Startdatum",
                     "day_of_month": "Tag im Monat",
-                    "due_date_offset": "Jeden Termin verschieben um",
-                    "weekday_order_number": "Wievielter Wochentag im Monat (z. B. erster Mittwoch des Monats)",
-                    "force_week_order_numbers": "Woche des Monats statt Wochentag zählen (z. B. Mittwoch der ersten Woche)",
-                    "date_format": "Datumsformat (siehe http://strftime.org/)"
+                    "due_date_offset": "Termine verschieben um (Tage)",
+                    "weekday_order_number": "Wievielter Wochentag im Monat",
+                    "force_week_order_numbers": "Kalenderwoche des Monats statt Wochentag zählen (z. B. Mittwoch der ersten Woche)",
+                    "date_format": "Datumsformat (siehe strftime.org)"
+                },
+                "data_description": {
+                    "period": "Anzahl Tage/Wochen/Monate/Jahre zwischen zwei Terminen.",
+                    "start_date": "Erster Termin und Ausgangspunkt des Rhythmus.",
+                    "first_month": "Termine werden nur ab diesem Monat berechnet …",
+                    "last_month": "… bis einschließlich diesem Monat (z. B. April bis Oktober fürs Rasenmähen).",
+                    "chore_day": "Optional: fester Wochentag für die Aufgabe.",
+                    "day_of_month": "Optional: fester Tag im Monat (z. B. 15). Nicht existierende Tage (31.) fallen auf den Monatsletzten.",
+                    "weekday_order_number": "Zusammen mit dem Wochentag, z. B. „Zweiter“ + „Dienstag“ = zweiter Dienstag im Monat.",
+                    "due_date_offset": "Jeden berechneten Termin um so viele Tage verschieben (negativ = früher).",
+                    "date": "Festes Datum im Jahr, z. B. 03/15 für den 15. März."
                 }
             }
         },
         "error": {
-            "value": "Ungültiger Wert. Bitte Eingabe prüfen!",
-            "icon": "Symbole bitte im Format 'präfix:name' angeben.",
-            "days": "Mindestens einen Tag auswählen!",
-            "entities": "Entität existiert nicht!",
-            "month_day": "Ungültiges Datumsformat (MM/TT)!",
-            "time": "Ungültiges Zeitformat!",
-            "weekday_order_number": "Mindestens einen Tag auswählen",
-            "week_order_number": "Mindestens eine Woche auswählen",
-            "period": "Der Zeitraum muss zwischen 1 und 1000 liegen",
-            "first_week": "Die erste Woche muss zwischen 1 und 52 liegen",
-            "date": "Ungültiges Datumsformat!"
+            "value": "Ungültiger Wert. Bitte Eingabe prüfen.",
+            "icon": "Symbole bitte im Format „präfix:name“ angeben, z. B. mdi:broom.",
+            "days": "Bitte mindestens einen Tag auswählen.",
+            "entities": "Diese Entität existiert nicht.",
+            "month_day": "Ungültiges Datum. Bitte im Format MM/TT angeben, z. B. 03/15.",
+            "time": "Ungültiges Zeitformat.",
+            "weekday_order_number": "Bitte mindestens einen Tag auswählen.",
+            "week_order_number": "Bitte mindestens eine Woche auswählen.",
+            "period": "Der Abstand muss zwischen 1 und 1000 liegen.",
+            "first_week": "Die erste Woche muss zwischen 1 und 52 liegen.",
+            "date": "Ungültiges Datumsformat."
+        }
+    },
+    "selector": {
+        "frequency": {
+            "options": {
+                "every-n-days": "Alle [x] Tage",
+                "every-n-weeks": "Alle [x] Wochen",
+                "every-n-months": "Alle [x] Monate",
+                "every-n-years": "Alle [x] Jahre",
+                "after-n-days": "[x] Tage nach Erledigung",
+                "after-n-weeks": "[x] Wochen nach Erledigung",
+                "after-n-months": "[x] Monate nach Erledigung",
+                "after-n-years": "[x] Jahre nach Erledigung",
+                "blank": "Manuell (nur per Dienst hinzugefügte Termine)"
+            }
+        },
+        "weekday": {
+            "options": {
+                "0": "Keiner",
+                "mon": "Montag",
+                "tue": "Dienstag",
+                "wed": "Mittwoch",
+                "thu": "Donnerstag",
+                "fri": "Freitag",
+                "sat": "Samstag",
+                "sun": "Sonntag"
+            }
+        },
+        "month": {
+            "options": {
+                "jan": "Januar",
+                "feb": "Februar",
+                "mar": "März",
+                "apr": "April",
+                "may": "Mai",
+                "jun": "Juni",
+                "jul": "Juli",
+                "aug": "August",
+                "sep": "September",
+                "oct": "Oktober",
+                "nov": "November",
+                "dec": "Dezember"
+            }
+        },
+        "order": {
+            "options": {
+                "0": "Keine",
+                "1": "Erster",
+                "2": "Zweiter",
+                "3": "Dritter",
+                "4": "Vierter",
+                "5": "Fünfter",
+                "-1": "Letzter",
+                "-2": "Vorletzter",
+                "-3": "Drittletzter",
+                "-4": "Viertletzter"
+            }
+        }
+    },
+    "entity": {
+        "calendar": {
+            "chores": {
+                "name": "Aufgaben"
+            }
+        },
+        "sensor": {
+            "chore": {
+                "state_attributes": {
+                    "next_due_date": {
+                        "name": "Nächster Termin"
+                    },
+                    "last_completed": {
+                        "name": "Zuletzt erledigt"
+                    },
+                    "last_updated": {
+                        "name": "Zuletzt berechnet"
+                    },
+                    "overdue": {
+                        "name": "Überfällig"
+                    },
+                    "overdue_days": {
+                        "name": "Tage überfällig"
+                    },
+                    "offset_dates": {
+                        "name": "Verschobene Termine"
+                    },
+                    "add_dates": {
+                        "name": "Hinzugefügte Termine"
+                    },
+                    "remove_dates": {
+                        "name": "Entfernte Termine"
+                    }
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "unknown_chore": {
+            "message": "Keine (geladene) Chore-Helper-Aufgabe: {entity_ids}"
+        },
+        "no_due_date": {
+            "message": "{name} hat keinen Termin, der geändert werden könnte."
         }
     },
     "services": {
-        "add_date": {
-            "name": "Termin hinzufügen",
-            "description": "Fügt manuell einen Fälligkeitstermin hinzu.",
-            "fields": {
-                "entity_id": {
-                    "name": "Entitäts-ID",
-                    "description": "Die Aufgaben-Entität"
-                },
-                "date": {
-                    "name": "Datum",
-                    "description": "Hinzuzufügender Termin."
-                }
-            }
-        },
         "complete": {
-            "name": "Erledigt",
-            "description": "Markiert die Aufgabe als erledigt (setzt last_completed auf jetzt).",
+            "name": "Als erledigt markieren",
+            "description": "Markiert die Aufgabe als erledigt und berechnet den nächsten Termin.",
             "fields": {
                 "entity_id": {
-                    "name": "Entitäts-ID",
-                    "description": "Die Aufgaben-Entität"
+                    "name": "Aufgabe",
+                    "description": "Die Aufgaben-Entität."
                 },
                 "last_completed": {
                     "name": "Erledigt am",
-                    "description": "Datum und Uhrzeit der Erledigung (optional)."
+                    "description": "Zeitpunkt der Erledigung. Leer lassen für „jetzt“."
+                }
+            }
+        },
+        "add_date": {
+            "name": "Termin hinzufügen",
+            "description": "Fügt einen zusätzlichen Termin hinzu.",
+            "fields": {
+                "entity_id": {
+                    "name": "Aufgabe",
+                    "description": "Die Aufgaben-Entität."
+                },
+                "date": {
+                    "name": "Datum",
+                    "description": "Der zusätzliche Termin."
+                }
+            }
+        },
+        "remove_date": {
+            "name": "Termin überspringen",
+            "description": "Entfernt einen berechneten Termin.",
+            "fields": {
+                "entity_id": {
+                    "name": "Aufgabe",
+                    "description": "Die Aufgaben-Entität."
+                },
+                "date": {
+                    "name": "Datum",
+                    "description": "Der zu entfernende Termin. Leer lassen für den nächsten Termin."
                 }
             }
         },
         "offset_date": {
             "name": "Termin verschieben",
-            "description": "Verschiebt einen Termin um eine Anzahl Tage.",
+            "description": "Verschiebt einen Termin um einige Tage.",
             "fields": {
                 "entity_id": {
-                    "name": "Entitäts-ID",
-                    "description": "Die Aufgaben-Entität"
+                    "name": "Aufgabe",
+                    "description": "Die Aufgaben-Entität."
                 },
                 "date": {
                     "name": "Datum",
-                    "description": "Zu verschiebender Termin (leer = nächster Termin)."
+                    "description": "Der zu verschiebende Termin. Leer lassen für den nächsten Termin."
                 },
                 "offset": {
                     "name": "Tage",
-                    "description": "Anzahl Tage (negativ = nach vorne)."
-                }
-            }
-        },
-        "remove_date": {
-            "name": "Termin entfernen",
-            "description": "Entfernt (überspringt) einen berechneten Termin.",
-            "fields": {
-                "entity_id": {
-                    "name": "Entitäts-ID",
-                    "description": "Die Aufgaben-Entität"
-                },
-                "date": {
-                    "name": "Datum",
-                    "description": "Zu entfernender Termin (leer = nächster Termin)."
+                    "description": "Um wie viele Tage (negativ = früher)."
                 }
             }
         },
         "update_state": {
             "name": "Zustand aktualisieren",
-            "description": "Berechnet Termine und Zustand neu. Gedacht für die Option „Manuelle Aktualisierung“.",
+            "description": "Berechnet Termine und Zustand neu. Gedacht für Aufgaben mit „Manuelle Aktualisierung“.",
             "fields": {
                 "entity_id": {
-                    "name": "Entitäts-ID",
-                    "description": "Die Aufgaben-Entität"
+                    "name": "Aufgabe",
+                    "description": "Die Aufgaben-Entität."
                 }
             }
         }

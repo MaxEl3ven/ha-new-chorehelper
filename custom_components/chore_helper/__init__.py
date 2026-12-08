@@ -84,7 +84,9 @@ def _chores_for_call(hass: HomeAssistant, call: ServiceCall) -> list[Chore]:
             missing.append(entity_id)
     if missing:
         raise HomeAssistantError(
-            f"Not a (loaded) chore_helper entity: {', '.join(missing)}"
+            translation_domain=const.DOMAIN,
+            translation_key="unknown_chore",
+            translation_placeholders={"entity_ids": ", ".join(missing)},
         )
     return found
 
