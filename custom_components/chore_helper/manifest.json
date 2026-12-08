@@ -6,10 +6,10 @@
   ],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/VolantisDev/ha-chore-helper",
+  "documentation": "https://github.com/MaxEl3ven/ha-new-chorehelper",
   "integration_type": "helper",
   "iot_class": "calculated",
-  "issue_tracker": "https://github.com/VolantisDev/ha-chore-helper/issues",
+  "issue_tracker": "https://github.com/MaxEl3ven/ha-new-chorehelper/issues",
   "requirements": [
     "python-dateutil>=2.8.2"
   ],

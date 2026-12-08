@@ -3,7 +3,7 @@
         "step": {
             "user": {
                 "title": "Aufgabe (1/2)",
-                "description": "Name und Grundeinstellungen der Aufgabe. Mehr Infos: https://github.com/VolantisDev/ha-chore-helper",
+                "description": "Name und Grundeinstellungen der Aufgabe. Mehr Infos: https://github.com/MaxEl3ven/ha-new-chorehelper",
                 "data": {
                     "name": "Name",
                     "hidden": "Im Kalender ausblenden",
@@ -19,7 +19,7 @@
             },
             "detail": {
                 "title": "Aufgabe (2/2)",
-                "description": "Details: https://github.com/VolantisDev/ha-chore-helper",
+                "description": "Details: https://github.com/MaxEl3ven/ha-new-chorehelper",
                 "data": {
                     "date": "Fälligkeitsdatum (MM/TT)",
                     "entities": "Liste von Entitäten (kommagetrennt)",
@@ -58,7 +58,7 @@
         "step": {
             "init": {
                 "title": "Aufgabe (1/2)",
-                "description": "Einstellungen der Aufgabe ändern. Mehr Infos: https://github.com/VolantisDev/ha-chore-helper",
+                "description": "Einstellungen der Aufgabe ändern. Mehr Infos: https://github.com/MaxEl3ven/ha-new-chorehelper",
                 "data": {
                     "hidden": "Im Kalender ausblenden",
                     "frequency": "Häufigkeit",
@@ -73,7 +73,7 @@
             },
             "detail": {
                 "title": "Aufgabe (2/2)",
-                "description": "Details: https://github.com/VolantisDev/ha-chore-helper",
+                "description": "Details: https://github.com/MaxEl3ven/ha-new-chorehelper",
                 "data": {
                     "date": "Fälligkeitsdatum (MM/TT)",
                     "entities": "Liste von Entitäten (kommagetrennt)",
