@@ -9,13 +9,11 @@ from dateutil.relativedelta import relativedelta
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     ATTR_DEVICE_CLASS,
-    ATTR_HIDDEN,
     ATTR_UNIT_OF_MEASUREMENT,
     CONF_NAME,
 )
 from homeassistant.core import callback
 from homeassistant.exceptions import HomeAssistantError
-from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.event import async_track_time_change
 from homeassistant.helpers.restore_state import RestoreEntity
 
@@ -37,7 +35,6 @@ class Chore(RestoreEntity):
         config = config_entry.options
         self.config_entry = config_entry
         self._attr_name = config_entry.title or config.get(CONF_NAME)
-        self._hidden: bool = bool(config.get(ATTR_HIDDEN, False))
         self._manual: bool = bool(config.get(const.CONF_MANUAL, False))
         self._first_month = self._month_number(
             config.get(const.CONF_FIRST_MONTH), default=1
@@ -56,9 +53,6 @@ class Chore(RestoreEntity):
         )
         self._forecast_dates: int = max(
             helpers.to_int(config.get(const.CONF_FORECAST_DATES), 0) or 0, 0
-        )
-        self.show_overdue_today: bool = bool(
-            config.get(const.CONF_SHOW_OVERDUE_TODAY, False)
         )
         self._frequency: str = config.get(const.CONF_FREQUENCY) or ""
         try:
@@ -132,7 +126,6 @@ class Chore(RestoreEntity):
         chores = self.hass.data.get(const.DOMAIN, {}).get(const.SENSOR_PLATFORM, {})
         if chores.get(self.entity_id) is self:
             chores.pop(self.entity_id)
-        async_dispatcher_send(self.hass, const.SIGNAL_CHORES_UPDATED)
 
     async def _async_new_day(self, _now: datetime) -> None:
         await self.async_refresh()
@@ -161,7 +154,6 @@ class Chore(RestoreEntity):
     @callback
     def _publish(self) -> None:
         self.async_write_ha_state()
-        async_dispatcher_send(self.hass, const.SIGNAL_CHORES_UPDATED)
 
     # ------------------------------------------------------------- properties
 
@@ -206,11 +198,6 @@ class Chore(RestoreEntity):
     def remove_dates(self) -> str | None:
         """Return remove_dates attribute."""
         return helpers.date_list_text(self._remove_dates)
-
-    @property
-    def hidden(self) -> bool:
-        """Return whether the chore is hidden from the calendar."""
-        return self._hidden
 
     @property
     def last_updated(self) -> datetime | None:
@@ -365,11 +352,6 @@ class Chore(RestoreEntity):
     def _load_due_dates(self) -> None:
         """Fill the due dates list."""
         self._due_dates = self.chore_schedule()
-
-    def calendar_dates(self) -> list[date]:
-        """Return the open (not yet completed) due dates."""
-        start_date = self._calculate_start_date()
-        return [d for d in self._due_dates if d >= start_date]
 
     def get_next_due_date(
         self, start_date: date, ignore_today: bool = False

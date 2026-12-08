@@ -6,22 +6,18 @@
                 "description": "Name, Rhythmus und Darstellung der Aufgabe.",
                 "data": {
                     "name": "Name",
-                    "hidden": "Im Kalender ausblenden",
                     "frequency": "Häufigkeit",
                     "manual_update": "Manuelle Aktualisierung",
                     "icon_normal": "Symbol",
                     "icon_tomorrow": "Symbol, wenn morgen fällig",
                     "icon_today": "Symbol, wenn heute fällig",
                     "icon_overdue": "Symbol, wenn überfällig",
-                    "forecast_dates": "Anzahl vorausberechneter Termine",
-                    "show_overdue_today": "Überfällige Aufgaben im Kalender heute anzeigen"
+                    "forecast_dates": "Anzahl vorausberechneter Termine"
                 },
                 "data_description": {
                     "frequency": "„Alle“ hält einen festen Rhythmus. „Nach Erledigung“ zählt ab dem Tag, an dem du die Aufgabe zuletzt erledigt hast.",
                     "manual_update": "Nur für Blueprints, die den Plan anpassen: Der Zustand wird erst beim Aufruf des Dienstes „Zustand aktualisieren“ neu berechnet.",
-                    "forecast_dates": "Wie viele zukünftige Termine berechnet werden (sichtbar im Kalender).",
-                    "show_overdue_today": "Überfällige Aufgaben erscheinen im Kalender am heutigen Tag statt am ursprünglichen Termin.",
-                    "hidden": "Die Aufgabe funktioniert weiter, erscheint aber nicht im Aufgaben-Kalender."
+                    "forecast_dates": "Wie viele zukünftige Termine berechnet werden (werden im Ereignis chore_helper_loaded mitgegeben, z. B. für Blueprints)."
                 }
             },
             "detail": {
@@ -78,22 +74,18 @@
                 "title": "Aufgabe bearbeiten – Grundeinstellungen",
                 "description": "Rhythmus und Darstellung der Aufgabe.",
                 "data": {
-                    "hidden": "Im Kalender ausblenden",
                     "frequency": "Häufigkeit",
                     "manual_update": "Manuelle Aktualisierung",
                     "icon_normal": "Symbol",
                     "icon_tomorrow": "Symbol, wenn morgen fällig",
                     "icon_today": "Symbol, wenn heute fällig",
                     "icon_overdue": "Symbol, wenn überfällig",
-                    "forecast_dates": "Anzahl vorausberechneter Termine",
-                    "show_overdue_today": "Überfällige Aufgaben im Kalender heute anzeigen"
+                    "forecast_dates": "Anzahl vorausberechneter Termine"
                 },
                 "data_description": {
                     "frequency": "„Alle“ hält einen festen Rhythmus. „Nach Erledigung“ zählt ab dem Tag, an dem du die Aufgabe zuletzt erledigt hast.",
                     "manual_update": "Nur für Blueprints, die den Plan anpassen: Der Zustand wird erst beim Aufruf des Dienstes „Zustand aktualisieren“ neu berechnet.",
-                    "forecast_dates": "Wie viele zukünftige Termine berechnet werden (sichtbar im Kalender).",
-                    "show_overdue_today": "Überfällige Aufgaben erscheinen im Kalender am heutigen Tag statt am ursprünglichen Termin.",
-                    "hidden": "Die Aufgabe funktioniert weiter, erscheint aber nicht im Aufgaben-Kalender."
+                    "forecast_dates": "Wie viele zukünftige Termine berechnet werden (werden im Ereignis chore_helper_loaded mitgegeben, z. B. für Blueprints)."
                 }
             },
             "detail": {
@@ -199,11 +191,6 @@
         }
     },
     "entity": {
-        "calendar": {
-            "chores": {
-                "name": "Aufgaben"
-            }
-        },
         "sensor": {
             "chore": {
                 "state_attributes": {

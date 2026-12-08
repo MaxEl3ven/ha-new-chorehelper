@@ -21,11 +21,10 @@ See [CHANGELOG.md](CHANGELOG.md) for the fixes in version 2.1.0.
 | Platform   | Description                           |
 | ---------- | ------------------------------------- |
 | `sensor`   | Contains the state for a single chore |
-| `calendar` | A Chore calendar for easy tracking    |
 
 This helper is very loosely inspired by the way that the Tody app for Android works,
 except it is entirely managed within Home Assistant and benefits from the power of
-calendars, automations, and sensors.
+automations and sensors.
 
 ## Installation
 
@@ -55,11 +54,6 @@ All configuration is done in the UI.
 
 ## Scheduling
 
-### Chore Calendar
-
-The Chore Helper component creates a calendar that you can add to your calendar view. This calendar will show all of your chores and their due dates. You can also use this calendar to create automations that trigger when a chore is due. For example, you could create an automation that sends you a notification when a chore is due.
-
-The calendar estimates future due dates beyond the next one, which are accurate for "every" tasks but will likely change for "after" tasks depending on when you complete prior chores, as you'll see in the next section.
 
 ### Every vs After
 

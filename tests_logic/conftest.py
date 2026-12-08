@@ -62,7 +62,7 @@ def _install_stubs() -> None:
         CONF_NAME="name",
         CONF_ENTITY_ID="entity_id",
         WEEKDAYS=["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
-        Platform=types.SimpleNamespace(SENSOR="sensor", CALENDAR="calendar"),
+        Platform=types.SimpleNamespace(SENSOR="sensor"),
     )
     _module("homeassistant.core", callback=lambda f: f, HomeAssistant=object,
             ServiceCall=object)
@@ -74,9 +74,6 @@ def _install_stubs() -> None:
             config_entry_only_config_schema=lambda d: None,
             ensure_list=None, entity_id=None, datetime=None, date=None)
     _module("homeassistant.helpers.selector", SelectOptionDict=dict)
-    _module("homeassistant.helpers.dispatcher",
-            async_dispatcher_send=lambda *a, **k: None,
-            async_dispatcher_connect=lambda *a, **k: (lambda: None))
     _module("homeassistant.helpers.event",
             async_track_time_change=lambda *a, **k: (lambda: None))
 
@@ -97,12 +94,9 @@ def _install_stubs() -> None:
             return self._attr_icon
 
     _module("homeassistant.helpers.restore_state", RestoreEntity=RestoreEntity)
+    _module("homeassistant.helpers.entity_registry", async_get=lambda hass: None)
     _module("homeassistant.helpers.entity_platform", AddEntitiesCallback=object)
-    _module("homeassistant.components")
-    _module("homeassistant.components.calendar", CalendarEntity=object,
-            CalendarEvent=lambda **kw: types.SimpleNamespace(**kw))
-    for name in ("homeassistant", "homeassistant.util", "homeassistant.helpers",
-                 "homeassistant.components"):
+    for name in ("homeassistant", "homeassistant.util", "homeassistant.helpers"):
         sys.modules[name].__path__ = []
 
 

@@ -1,10 +1,16 @@
 # Changelog
 
+## 3.0.0 – calendar removed
+
+- The chores calendar (`calendar.chores`) has been removed. Its entity is
+  deleted from the entity registry automatically on the next start.
+- Removed the calendar-only options "Hide in calendar" and "Show overdue today".
+
 ## 2.2.0 – German user interface
 
 - Setup and options dialog fully translated, including the selection lists
   (frequency, weekdays, months, "1st/2nd/last …") and explanations below the fields.
-- Calendar name ("Aufgaben"), attribute names and the unit ("Tag"/"Tage") follow
+- Attribute names and the unit ("Tag"/"Tage") follow
   the Home Assistant language. Entity IDs are unchanged (`calendar.chores`).
 - Services and their error messages are translated.
 

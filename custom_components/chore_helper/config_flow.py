@@ -7,7 +7,7 @@ from collections.abc import Mapping
 from typing import Any, cast
 
 import voluptuous as vol
-from homeassistant.const import ATTR_HIDDEN, CONF_NAME
+from homeassistant.const import CONF_NAME
 from homeassistant.core import callback
 from homeassistant.helpers import selector
 from homeassistant.helpers.schema_config_entry_flow import (
@@ -121,13 +121,7 @@ def general_schema_definition(
                 step=1,
             )
         ),
-        optional(ATTR_HIDDEN, handler.options, False): bool,
         optional(const.CONF_MANUAL, handler.options, False): bool,
-        optional(
-            const.CONF_SHOW_OVERDUE_TODAY,
-            handler.options,
-            const.DEFAULT_SHOW_OVERDUE_TODAY,
-        ): bool,
     }
 
     return schema

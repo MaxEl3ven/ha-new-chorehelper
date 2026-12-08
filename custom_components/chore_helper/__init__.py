@@ -12,10 +12,11 @@ from typing import TYPE_CHECKING
 import homeassistant.helpers.config_validation as cv
 import homeassistant.util.dt as dt_util
 import voluptuous as vol
-from homeassistant.config_entries import ConfigEntry, ConfigEntryState
+from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_ENTITY_ID, Platform
-from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import entity_registry as er
 
 from . import const
 from .const import LOGGER
@@ -23,7 +24,7 @@ from .const import LOGGER
 if TYPE_CHECKING:
     from .chore import Chore
 
-PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.CALENDAR]
+PLATFORMS: list[Platform] = [Platform.SENSOR]
 
 # All configuration happens in the UI. Old YAML is ignored with a warning.
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(const.DOMAIN)
@@ -68,7 +69,6 @@ def _domain_data(hass: HomeAssistant) -> dict:
     """Return (and initialise) the integration's shared data."""
     data = hass.data.setdefault(const.DOMAIN, {})
     data.setdefault(const.SENSOR_PLATFORM, {})
-    data.setdefault(const.DATA_CALENDAR_OWNER, None)
     return data
 
 
@@ -150,6 +150,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     LOGGER.debug(
         "Setting up %s (%s)", entry.title, entry.options.get(const.CONF_FREQUENCY)
     )
+    _async_remove_old_calendar(hass)
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
@@ -157,29 +158,19 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a chore."""
-    unloaded = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
-    if unloaded:
-        data = _domain_data(hass)
-        if data[const.DATA_CALENDAR_OWNER] == entry.entry_id:
-            data[const.DATA_CALENDAR_OWNER] = None
-            if entry.disabled_by is not None:
-                _async_hand_over_calendar(hass, entry.entry_id)
-    return unloaded
+    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
 
 
-async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Handle removal of a chore: keep the shared calendar alive."""
-    if _domain_data(hass)[const.DATA_CALENDAR_OWNER] is None:
-        _async_hand_over_calendar(hass, entry.entry_id)
-
-
-def _async_hand_over_calendar(hass: HomeAssistant, old_entry_id: str) -> None:
-    """Reload another chore so it takes over the shared calendar entity."""
-    for other in hass.config_entries.async_entries(const.DOMAIN):
-        if other.entry_id != old_entry_id and other.state is ConfigEntryState.LOADED:
-            LOGGER.debug("Handing chore calendar over to %s", other.title)
-            hass.async_create_task(hass.config_entries.async_reload(other.entry_id))
-            return
+@callback
+def _async_remove_old_calendar(hass: HomeAssistant) -> None:
+    """Remove the calendar entity of earlier versions from the entity registry."""
+    registry = er.async_get(hass)
+    entity_id = registry.async_get_entity_id(
+        "calendar", const.DOMAIN, f"{const.DOMAIN}_calendar"
+    )
+    if entity_id is not None:
+        LOGGER.info("Removing the no longer supported chore calendar %s", entity_id)
+        registry.async_remove(entity_id)
 
 
 async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

@@ -7,14 +7,10 @@ from homeassistant.helpers import selector
 LOGGER: Logger = getLogger(__package__)
 
 DOMAIN = "chore_helper"
-CALENDAR_NAME = "Chores"
 SENSOR_PLATFORM = "sensor"
-CALENDAR_PLATFORM = "calendar"
 ATTRIBUTION = "Data is provided by chore_helper"
 CONFIG_VERSION = 6
 
-DATA_CALENDAR_OWNER = "calendar_owner"
-SIGNAL_CHORES_UPDATED = f"{DOMAIN}_chores_updated"
 EVENT_CHORE_LOADED = "chore_helper_loaded"
 
 # Upper bounds that keep the schedule calculation finite in every configuration.
@@ -37,7 +33,6 @@ DEVICE_CLASS = "chore_helper__schedule"
 CONF_SENSOR = "sensor"
 CONF_ENABLED = "enabled"
 CONF_FORECAST_DATES = "forecast_dates"
-CONF_SHOW_OVERDUE_TODAY = "show_overdue_today"
 CONF_FREQUENCY = "frequency"
 CONF_MANUAL = "manual_update"
 CONF_ICON_NORMAL = "icon_normal"
@@ -68,7 +63,6 @@ DEFAULT_PERIOD = 1
 DEFAULT_FIRST_WEEK = 1
 DEFAULT_DATE_FORMAT = "%b-%d-%Y"
 DEFAULT_FORECAST_DATES = 10
-DEFAULT_SHOW_OVERDUE_TODAY = False
 
 DEFAULT_ICON_NORMAL = "mdi:broom"
 DEFAULT_ICON_TODAY = "mdi:bell"

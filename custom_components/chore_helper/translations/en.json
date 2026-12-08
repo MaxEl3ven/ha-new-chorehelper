@@ -6,22 +6,18 @@
                 "description": "Enter the sensor name and configure sensor parameters. More info on https://github.com/MaxEl3ven/ha-new-chorehelper",
                 "data": {
                     "name": "Friendly name",
-                    "hidden": "Hide in calendar",
                     "frequency": "Frequency",
                     "manual_update": "Manual update - sensor state updated manually by a service (Blueprint)",
                     "icon_normal": "Icon (mdi:broom) - optional",
                     "icon_tomorrow": "Icon due tomorrow (mdi:bell-outline) - optional",
                     "icon_today": "Icon due today (mdi:bell) - optional",
                     "icon_overdue": "Icon overdue (mdi:bell-alert) - optional",
-                    "forecast_dates": "Number of future due dates to forecast",
-                    "show_overdue_today": "Show overdue chore today on calendar"
+                    "forecast_dates": "Number of future due dates to forecast"
                 },
                 "data_description": {
                     "frequency": "\"Every\" keeps a fixed rhythm. \"After completion\" counts from the day you last completed the chore.",
                     "manual_update": "Only for blueprints that change the schedule: the state is updated only when the update_state service is called.",
-                    "forecast_dates": "How many future due dates are calculated (shown in the calendar).",
-                    "show_overdue_today": "Overdue chores appear on today's date in the calendar instead of the original date.",
-                    "hidden": "The chore still works, but is not shown in the chores calendar."
+                    "forecast_dates": "How many future due dates are calculated (passed on in the chore_helper_loaded event)."
                 }
             },
             "detail": {
@@ -78,22 +74,18 @@
                 "title": "Chore (1/2)",
                 "description": "Change sensor parameters. More info on https://github.com/MaxEl3ven/ha-new-chorehelper",
                 "data": {
-                    "hidden": "Hide in calendar",
                     "frequency": "Frequency",
                     "manual_update": "Manual update - sensor state updated manually by a service (Blueprint)",
                     "icon_normal": "Icon (mdi:broom) - optional",
                     "icon_tomorrow": "Icon due tomorrow (mdi:bell-outline) - optional",
                     "icon_today": "Icon due today (mdi:bell) - optional",
                     "icon_overdue": "Icon overdue (mdi:bell-alert) - optional",
-                    "forecast_dates": "Number of future due dates to forecast",
-                    "show_overdue_today": "Show overdue chore today on calendar"
+                    "forecast_dates": "Number of future due dates to forecast"
                 },
                 "data_description": {
                     "frequency": "\"Every\" keeps a fixed rhythm. \"After completion\" counts from the day you last completed the chore.",
                     "manual_update": "Only for blueprints that change the schedule: the state is updated only when the update_state service is called.",
-                    "forecast_dates": "How many future due dates are calculated (shown in the calendar).",
-                    "show_overdue_today": "Overdue chores appear on today's date in the calendar instead of the original date.",
-                    "hidden": "The chore still works, but is not shown in the chores calendar."
+                    "forecast_dates": "How many future due dates are calculated (passed on in the chore_helper_loaded event)."
                 }
             },
             "detail": {
@@ -271,11 +263,6 @@
         }
     },
     "entity": {
-        "calendar": {
-            "chores": {
-                "name": "Chores"
-            }
-        },
         "sensor": {
             "chore": {
                 "state_attributes": {
